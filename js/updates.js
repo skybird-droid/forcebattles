@@ -2,6 +2,14 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
+  {date:'Dec 10, 2026', title:'The Solo Twins, Darth Caedus and Lumiya', items:[
+    'New Light Side: Jacen Solo and Jaina Solo (Sword of the Jedi). New Dark Side: Darth Caedus and Lumiya (Dark Lady of the Sith). 80 characters are now available.',
+    "Twin Bond: fielded together, Jacen and Jaina both get +1d6 Attack and +1d6 Defense. When Jaina attacks an adjacent enemy, Jacen gets +1d6 on his next attack against it, and when Jacen is hurt, Jaina gets +1d6 Attack on her next activation.",
+    "Jacen's Force Meld Strike ignores enemy Defense bonuses while Jaina is within 2 spaces. Jaina's Relentless Duelist is a 4d6 Attack that Stuns if the target rolls any 1s on Defense.",
+    "Darth Caedus ignores Taunt and once per round can walk away from enemies he's engaged with. His Sith Illusion Disruption takes 1d6 Defense and all passives from the target for the round.",
+    "Lumiya can Attack from 2 spaces away with her lightwhip. Lightwhip Entangle Stuns the target and makes it Taunt until Lumiya's next turn, so her allies must strike it.",
+    'With Darth Caedus and Lumiya, you can now field a full Imperial Remnant squad (with Luuke and Joruus) and earn its faction bonus.',
+  ]},
   {date:'Nov 11, 2026', title:'Evaluation Bar', items:[
     "New evaluation bar beside the board in Local Skirmish and VS Computer: it shows which side is winning and their chance to win, based on each side's Health and damage. It isn't shown in Online Battles or the Campaign.",
   ]},

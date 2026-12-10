@@ -75,7 +75,11 @@ const R=[
 {n:'Cay Qel-Droma',s:'L',t:['Jedi','Old Republic'],h:11,a:3,d:2,k:['cay','a_parry'],x:`Passive Brotherly Sacrifice & Redemption: when Cay Qel-Droma is reduced to 0 Health by an enemy attack, the enemy who landed the final blow is immediately Stunned. If an enemy Ulic Qel-Droma is on the field, Ulic immediately changes alignment to the Light Side, loses all Dark Side faction tags, gains the Jedi tag and heals 4 Health. Action Mechanical Blade Parry: Cay Qel-Droma gains Taunt until the start of his next turn. Whenever an enemy attacks him while this Taunt is active, Cay rolls +1d6 Defense.`},
 {n:'Ulic Qel-Droma',s:'D',t:['Sith','Sith Empire'],h:13,a:3,d:2,k:['passion','a_bstrike'],x:`Passive Fallen Passion: Ulic gains +1d6 Attack while engaged with 2 or more enemies, or while deployed on the same team as Exar Kun. Action Sith Brotherhood Strike: perform a 4d6 Attack against an adjacent enemy. If this attack deals 3 or more damage after defense, the target is Stunned.`},
 {n:"Joruus C'baoth",s:'D',t:['Clone','Dark Jedi','Imperial Remnant'],h:10,a:3,d:2,k:['cmad','a_cbaoth'],x:`Passive Cloned Madness: whenever Joruus C'baoth takes damage, every adjacent enemy immediately takes 1 unblockable damage. Action Force Lightning & Control: perform a 3d6 Attack against an enemy up to 2 spaces away. If the target takes damage, it is Stunned and you move it 1 space in any direction.`},
-{n:'Kyle Katarn (Battlemaster)',s:'L',t:['Jedi','New Republic'],h:12,a:3,d:3,k:['instr','a_bmcmd'],x:`Passive Combat Instructor: New Republic and Jedi allies within 2 spaces of Kyle gain +1d6 Attack. Action Battlemaster Command: choose a New Republic or Jedi ally within 2 spaces. That ally immediately makes a free 3d6 Attack against a target in its own attack range.`}];
+{n:'Kyle Katarn (Battlemaster)',s:'L',t:['Jedi','New Republic'],h:12,a:3,d:3,k:['instr','a_bmcmd'],x:`Passive Combat Instructor: New Republic and Jedi allies within 2 spaces of Kyle gain +1d6 Attack. Action Battlemaster Command: choose a New Republic or Jedi ally within 2 spaces. That ally immediately makes a free 3d6 Attack against a target in its own attack range.`},
+{n:'Jacen Solo',s:'L',t:['Jedi','New Republic'],h:11,a:3,d:2,k:['tbjacen','a_meld'],x:`Passive Twin Bond (Jaina Solo): while Jaina Solo is on his team, both Jacen and Jaina get +1d6 Defense. Whenever Jaina attacks an adjacent enemy, Jacen gets +1d6 Attack on his next attack against that enemy this round. Action Force Meld Strike: a 3d6 Attack on an adjacent enemy. If Jaina Solo is within 2 spaces, the target gets no Defense bonuses.`},
+{n:'Jaina Solo (Sword of the Jedi)',s:'L',t:['Jedi','New Republic'],h:11,a:3,d:2,k:['tbjaina','a_duel'],x:`Passive Twin Bond (Jacen Solo): while Jacen Solo is on her team, both Jaina and Jacen get +1d6 Attack. Whenever Jacen takes damage from an attack, Jaina gets +1d6 Attack during her next activation this round. Action Relentless Duelist: a 4d6 Attack on an adjacent enemy. If the target rolls any 1s on its Defense dice, it is Stunned.`},
+{n:'Darth Caedus',s:'D',t:['Sith','Imperial Remnant'],h:13,a:4,d:2,k:['flow','a_illus'],x:`Passive Aing-Tii Flow-Walking: immune to Taunt, and once per round he can move away from adjacent enemies as if he weren't engaged. Action Sith Illusion Disruption: a 3d6 Attack on an adjacent enemy. If it deals damage, the target gets -1d6 Defense and loses its passive abilities until the end of the round.`},
+{n:'Lumiya (Dark Lady of the Sith)',s:'D',t:['Sith','Imperial','Imperial Remnant'],h:10,a:3,d:3,k:['longreach','a_entangle'],x:`Passive Lightwhip Reach: can Attack enemies up to 2 spaces away. Action Lightwhip Entangle: a 3d6 Attack on an enemy within 2 spaces. If it deals damage, the target is Stunned and gains Taunt until the start of Lumiya's next turn.`}];
 
 const IMG = {
   'Luke Skywalker (Jedi Knight)': 'images/portraits/lukeknight.png',
@@ -154,6 +158,10 @@ const IMG = {
   'Ulic Qel-Droma': 'images/portraits/ulicqd.png',
   "Joruus C'baoth": 'images/portraits/joruus.png',
   'Kyle Katarn (Battlemaster)': 'images/portraits/kylebm.png',
+  'Jacen Solo': 'images/portraits/jacen.png',
+  'Jaina Solo (Sword of the Jedi)': 'images/portraits/jaina.png',
+  'Darth Caedus': 'images/portraits/darthcaedus.png',
+  'Lumiya (Dark Lady of the Sith)': 'images/portraits/lumyia.png',
 };
 R.forEach(character => { character.img = IMG[character.n] || ''; });
 
@@ -310,7 +318,15 @@ const ABICON = {
   "Joruus C'baoth|Cloned Madness": "fb",
   "Joruus C'baoth|Force Lightning & Control": "stun",
   "Kyle Katarn (Battlemaster)|Combat Instructor": "atkup",
-  "Kyle Katarn (Battlemaster)|Battlemaster Command": "multi"
+  "Kyle Katarn (Battlemaster)|Battlemaster Command": "multi",
+  "Jacen Solo|Twin Bond (Jaina Solo)": "defup",
+  "Jacen Solo|Force Meld Strike": "defdown",
+  "Jaina Solo (Sword of the Jedi)|Twin Bond (Jacen Solo)": "atkup",
+  "Jaina Solo (Sword of the Jedi)|Relentless Duelist": "stun",
+  "Darth Caedus|Aing-Tii Flow-Walking": "move",
+  "Darth Caedus|Sith Illusion Disruption": "defdown",
+  "Lumiya (Dark Lady of the Sith)|Lightwhip Reach": "fb",
+  "Lumiya (Dark Lady of the Sith)|Lightwhip Entangle": "stun"
 };
 R.sort((a,b)=>a.n.localeCompare(b.n));
 

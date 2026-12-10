@@ -206,3 +206,13 @@ EVALUATION BAR (local + VS Computer only; never online or campaign)
 - evalAdv() = 2.6*ln(HP_L/HP_D) + 1.5*ln(Off_L/Off_D) + 0.13*(side to move), Light win% = logistic(evalAdv).
   Off = per-unit mean aiHit().ed vs targetable enemies, x0.5 if stunned, x(1+0.1*abilities).
   Weights fitted by logistic regression on ~11k positions from AI-vs-AI games (~83% of winners called).
+
+SOLO TWINS, DARTH CAEDUS, LUMIYA (Dec 10, 2026)
+- Jacen 'tbjacen' / Jaina 'tbjaina': twinOn(u,key) in game.js (both twins alive on one team + the key holder's passive active).
+  aDice: +1 twinOn(a,'tbjaina'), +1 st.twinT===target id (set in att when Jaina hits an adjacent enemy, used up by Jacen's next attack on it),
+  +1 st.twinR (set in att when Jacen takes attack damage and Jaina hasn't activated; cleared in finish() and at round end).
+  dDice: +1 twinOn(d,'tbjacen').
+- a_meld: att option nob (Defense capped at base d.d) when Jaina within 2. a_duel: 4d6, att option st1 (Stun if any Defense die is 1).
+- Caedus 'flow': ignores Taunt in tf(); freeMv(u) = rgm/flow once per round (u.rgu) or assassin. a_illus: aDice-1 dice; on damage st.illu (-1d6 Def, round) + nopas.
+- Lumiya: 'longreach' (range 2). a_entangle: range 2, on damage Stun + st.taunt with st.tfrom = Lumiya id; cleared when Lumiya next activates.
+- The hidden 'caedus' campaign mission stays hidden; the new characters only appear in the campaign as random starters/echo foes like everyone else.

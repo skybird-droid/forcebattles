@@ -102,7 +102,7 @@ function aiPos(u){
 }
 // try every square u can reach and keep the best spot and action
 function aiPlan(u){
-  const ox = u.x, oy = u.y, sq = reach(u, u.d.mv || 4, (k(u, 'rgm') && !u.rgu) || k(u, 'assassin'));
+  const ox = u.x, oy = u.y, sq = reach(u, u.d.mv || 4, freeMv(u));
   let best = null;
   try {
     sq.forEach(q => {
