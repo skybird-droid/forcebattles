@@ -177,6 +177,7 @@ const IMG = {
   'The Mandalorian (Din Djarin)': 'images/portraits/dindjarin.png',
   'Pre Vizsla': 'images/portraits/previzsla.png',
   'Mandalore the Ultimate': 'images/portraits/mandaloretu.png',
+  'Tarre Vizsla': 'images/portraits/tarre.png',
 };
 R.forEach(character => { character.img = IMG[character.n] || ''; });
 
