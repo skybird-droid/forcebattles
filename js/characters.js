@@ -175,6 +175,8 @@ const IMG = {
   'Maul (Shadow Collective)': 'images/portraits/maulsc.png',
   'Sabine Wren': 'images/portraits/sabine.png',
   'The Mandalorian (Din Djarin)': 'images/portraits/dindjarin.png',
+  'Pre Vizsla': 'images/portraits/previzsla.png',
+  'Mandalore the Ultimate': 'images/portraits/mandaloretu.png',
 };
 R.forEach(character => { character.img = IMG[character.n] || ''; });
 

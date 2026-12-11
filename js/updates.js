@@ -8,7 +8,7 @@ const UPDATES = [
     'The Darksaber: a squad of four Mandalorians brings the Darksaber, and a random one of them starts with it. Tarre Vizsla always starts with it, in any squad. The holder adds +2 to their Attack and Defense totals, and Mandalorian allies within 2 spaces add +1.',
     "Whoever defeats the Darksaber holder claims it. If neither of them is a Mandalorian, it drops to the ground and the first Mandalorian to step onto that square picks it up.",
     "Mandalorian faction bonus, This Is the Way: the Darksaber always starts in your squad, and your allies get +1d6 Attack against an enemy who holds it.",
-    'Pre Vizsla, Mandalore the Ultimate and Tarre Vizsla are still waiting on their portraits, so their names show on the board for now.',
+    'Pre Vizsla and Mandalore the Ultimate now have portraits. Tarre Vizsla is still waiting on his, so his name shows on the board for now.',
     'New Light Side: Jacen Solo and Jaina Solo (Sword of the Jedi). New Dark Side: Darth Caedus and Lumiya (Dark Lady of the Sith).',
     "Twin Bond: fielded together, Jacen and Jaina both get +1d6 Attack and +1d6 Defense. When Jaina attacks an adjacent enemy, Jacen gets +1d6 on his next attack against it, and when Jacen is hurt, Jaina gets +1d6 Attack on her next activation.",
     "Jacen's Force Meld Strike ignores enemy Defense bonuses while Jaina is within 2 spaces. Jaina's Relentless Duelist is a 4d6 Attack that Stuns if the target rolls any 1s on Defense.",
