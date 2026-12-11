@@ -216,3 +216,19 @@ SOLO TWINS, DARTH CAEDUS, LUMIYA (Dec 10, 2026)
 - Caedus 'flow': ignores Taunt in tf(); freeMv(u) = rgm/flow once per round (u.rgu) or assassin. a_illus: aDice-1 dice; on damage st.illu (-1d6 Def, round) + nopas.
 - Lumiya: 'longreach' (range 2). a_entangle: range 2, on damage Stun + st.taunt with st.tfrom = Lumiya id; cleared when Lumiya next activates.
 - The hidden 'caedus' campaign mission stays hidden; the new characters only appear in the campaign as random starters/echo foes like everyone else.
+
+MANDALORIANS (Dec 10, 2026) — NETVER '11'
+- Faction 'Mandalorian' (main, key 'mando', no icon yet). isMando(u) = has 'Mandalorian'.
+- Beskar: R entry field bk (max). u.bk is lazy (bkOf). In hurt(), only Attack damage (HITBY set by att) hits Beskar first; 1-damage attacks are
+  shrugged off while bk>0. Ability damage (unblockable) skips it. heal() never touches bk. aiHit and the eval bar count hp+bk.
+  Joruus's Cloned Madness clears HITBY so its 1 damage stays unblockable.
+- Darksaber: G.ds = holder id, G.dsAt = [x,y] when dropped. dsStart() in start() (after G.fb): Tarre ('forger') if present, else a random
+  Mandalorian from the squad(s) with the 'mando' faction bonus; no full Mando squad and no Tarre = no Darksaber. dsB(u) adds to Attack/Defense TOTALS in att():
+  holder +2 (non-Mando holder +1), Mando allies of a Mando holder within 2 +1. die() -> dsFall(): killer = HITBY || G.sel; claims if
+  killer or holder is a Mandalorian (never a token), else dsDrop() at the holder's square. dsPick() on move/jetpack, dsCheck() in finish()
+  (also drops it if the holder vanished without die()). AI: aiPos +6 for a Mandalorian on a dropped saber.
+- Mando faction bonus: Darksaber starts in your squad; aDice +1 vs an enemy holder.
+- Not in the campaign: cpAdd doesn't run dsStart, so no Darksaber there (Beskar works everywhere).
+- Portraits not added yet: tiles without d.img show the short name (.noimg).
+- Beskar is a stat (R field bk), not an ability; its rules live in How to play. Sabine's Paint Bomb was removed (she has two passives).
+- Icon names may include an extension (e.g. 'mandalorian.webp'); iconSrc/facIconSrc only append .png when there is none.

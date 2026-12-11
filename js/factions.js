@@ -20,6 +20,7 @@ const FACTIONS = [
   {n:'First Order', tier:'main', icon:'firstorder', key:'fo', bonus:'Aggressive Order', desc:'All allies gain +1d6 Attack on their first Attack each round.'},
   {n:'One Sith', tier:'main', icon:'onesith', key:'onesith', bonus:'Absolute Command', desc:'Whenever an ally deals 3 or more damage in a single attack, all other allies gain +1d6 Attack on their next attack that round.'},
   {n:'Sith Empire', tier:'main', icon:'sithempire', key:'sithemp', bonus:'Dark Dominion', desc:'Whenever an enemy takes damage from your attack, that enemy rolls -1d6 Defense against the next attack made against them that round.'},
+  {n:'Mandalorian', tier:'main', icon:'mandalorian.webp', key:'mando', bonus:'This Is the Way', desc:'The Darksaber always starts in your squad (if both squads are Mandalorian, it goes to a random one). Allies get +1d6 Attack against an enemy who holds it.'},
   {n:'Mercenary', tier:'main', icon:'merc', key:'merc', bonus:'Cutthroat Contracts', desc:'At the start of the match, the enemy with the most Health is marked. All allies gain +1d6 Attack against the marked target until it is defeated.'},
   // Broad Factions
   {n:'Jedi', tier:'broad', icon:'jedi', key:'jedi', bonus:'Harmonious Will', desc:'All allies add +1d6 Defense. In addition, all allies are immune to enemy Taunt effects.'},
@@ -45,7 +46,7 @@ const fbk = t => typeof G != 'undefined' && G && G.fb && G.fb[t] ? G.fb[t].key :
 const fbU = (u, key) => fbk(u.team) == key && !(u.st && (u.st.sever || u.st.nopas));   // a unit's faction passive (Sever Force turns it off)
 
 // ---- display ----
-const facIconSrc = t => FAC[t] && FAC[t].icon ? 'images/icons/factionicons/' + FAC[t].icon + '.png' : '';
+const facIconSrc = t => FAC[t] && FAC[t].icon ? 'images/icons/factionicons/' + FAC[t].icon + (/\.\w+$/.test(FAC[t].icon) ? '' : '.png') : '';
 const facIcon = t => facIconSrc(t) ? `<img class="fac-ic" src="${facIconSrc(t)}" alt="" onerror="this.remove()">` : '';
 const tagChips = r => r.t.map(t => `<span>${facIcon(t)}${esc(t)}</span>`).join('');
 // squad builder hint: which faction bonus this squad will get

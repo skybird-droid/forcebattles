@@ -79,7 +79,15 @@ const R=[
 {n:'Jacen Solo',s:'L',t:['Jedi','New Republic'],h:11,a:3,d:2,k:['tbjacen','a_meld'],x:`Passive Twin Bond (Jaina Solo): while Jaina Solo is on his team, both Jacen and Jaina get +1d6 Defense. Whenever Jaina attacks an adjacent enemy, Jacen gets +1d6 Attack on his next attack against that enemy this round. Action Force Meld Strike: a 3d6 Attack on an adjacent enemy. If Jaina Solo is within 2 spaces, the target gets no Defense bonuses.`},
 {n:'Jaina Solo (Sword of the Jedi)',s:'L',t:['Jedi','New Republic'],h:11,a:3,d:2,k:['tbjaina','a_duel'],x:`Passive Twin Bond (Jacen Solo): while Jacen Solo is on her team, both Jaina and Jacen get +1d6 Attack. Whenever Jacen takes damage from an attack, Jaina gets +1d6 Attack during her next activation this round. Action Relentless Duelist: a 4d6 Attack on an adjacent enemy. If the target rolls any 1s on its Defense dice, it is Stunned.`},
 {n:'Darth Caedus',s:'D',t:['Sith','Imperial Remnant'],h:13,a:4,d:2,k:['flow','a_illus'],x:`Passive Aing-Tii Flow-Walking: immune to Taunt, and once per round he can move away from adjacent enemies as if he weren't engaged. Action Sith Illusion Disruption: a 3d6 Attack on an adjacent enemy. If it deals damage, the target gets -1d6 Defense and loses its passive abilities until the end of the round.`},
-{n:'Lumiya (Dark Lady of the Sith)',s:'D',t:['Sith','Imperial','Imperial Remnant'],h:10,a:3,d:3,k:['longreach','a_entangle'],x:`Passive Lightwhip Reach: can Attack enemies up to 2 spaces away. Action Lightwhip Entangle: a 3d6 Attack on an enemy within 2 spaces. If it deals damage, the target is Stunned and gains Taunt until the start of Lumiya's next turn.`}];
+{n:'Lumiya (Dark Lady of the Sith)',s:'D',t:['Sith','Imperial','Imperial Remnant'],h:10,a:3,d:3,k:['longreach','a_entangle'],x:`Passive Lightwhip Reach: can Attack enemies up to 2 spaces away. Action Lightwhip Entangle: a 3d6 Attack on an enemy within 2 spaces. If it deals damage, the target is Stunned and gains Taunt until the start of Lumiya's next turn.`},
+{n:'Pre Vizsla',s:'D',t:['Mandalorian'],h:10,bk:5,a:3,d:2,k:['pvfer','a_jet'],x:`Passive Death Watch Ferocity: +1d6 Attack against an enemy that has already lost Health. Action Jetpack Strike: fly next to an enemy within 4 spaces, ignoring engagement, and make a 3d6 Attack against it.`},
+{n:'Maul (Shadow Collective)',s:'D',t:['Sith','Mandalorian'],h:11,a:3,d:2,mv:5,k:['mpred','a_mflurry'],x:`Passive Predator's Speed: moves up to 5 spaces, and gets +1d6 Attack against an enemy with none of its allies next to it. Action Lethal Flurry: a 3d6 Attack on an adjacent enemy. If it deals damage, Maul follows up with a 2d6 Attack on the same enemy.`},
+{n:'Canderous Ordo',s:'D',t:['Mandalorian','Mercenary'],h:13,a:3,d:2,k:['survivor','a_repeat'],x:`Passive Mandalorian Survivor: recovers 2 Health at the start of his activation. Action Heavy Repeater: two 2d6 Attacks on an enemy up to 4 spaces away.`},
+{n:'Mandalore the Ultimate',s:'D',t:['Mandalorian'],h:11,bk:5,a:3,d:2,k:['crusader','a_onsl'],x:`Passive Crusader Dominance: +1d6 Attack against Old Republic enemies. If he moves into contact with an enemy, he also gets +1d6 Attack and +1d6 Defense until his next turn. Action Crusader's Onslaught: a 4d6 Attack on an adjacent enemy. If it deals 3 or more damage, every other enemy adjacent to him takes 1 unblockable damage.`},
+{n:'Bo-Katan Kryze',s:'L',t:['Mandalorian','Mercenary'],h:10,bk:5,a:3,d:2,k:['nite','a_rally'],x:`Passive Nite Owl Marksman: can Attack enemies up to 3 spaces away, and gets +1d6 Attack against an enemy adjacent to one of her allies. Action Rally the Clans: Bo-Katan and every Mandalorian ally within 2 spaces get +1d6 Attack until the end of the round.`},
+{n:'Sabine Wren',s:'L',t:['Mandalorian','Rebel Alliance'],h:10,a:3,d:2,k:['bryar','fulst'],x:`Passive Blasters & Lightsaber: can Attack enemies up to 3 spaces away; +1d6 Attack against an adjacent target. Passive Fulcrum's Apprentice: while Ahsoka Tano (Fulcrum) is on her team, +1d6 Attack against enemies whose Defense has been lowered.`},
+{n:'The Mandalorian (Din Djarin)',s:'L',t:['Mandalorian','Mercenary'],h:9,bk:6,a:3,d:2,k:['spear','a_birds'],x:`Passive Beskar Spear & Amban Rifle: can Attack enemies up to 3 spaces away. Attacks on an adjacent enemy get +1d6 Attack for every 3 Beskar he has left. Action Whistling Birds: a 2d6 Attack against every enemy within 3 spaces.`},
+{n:'Tarre Vizsla',s:'L',t:['Jedi','Mandalorian'],h:11,a:3,d:3,k:['forger','a_dstrike'],x:`Passive Forger of the Darksaber: Tarre Vizsla starts the battle holding the Darksaber, and gets +1d6 Defense while he holds it. Action Darksaber Strike: a 3d6 Attack on an adjacent enemy, or 4d6 while he holds the Darksaber.`}];
 
 const IMG = {
   'Luke Skywalker (Jedi Knight)': 'images/portraits/lukeknight.png',
@@ -162,6 +170,11 @@ const IMG = {
   'Jaina Solo (Sword of the Jedi)': 'images/portraits/jaina.png',
   'Darth Caedus': 'images/portraits/darthcaedus.png',
   'Lumiya (Dark Lady of the Sith)': 'images/portraits/lumyia.png',
+  'Bo-Katan Kryze': 'images/portraits/bokatan.png',
+  'Canderous Ordo': 'images/portraits/canderous.png',
+  'Maul (Shadow Collective)': 'images/portraits/maulsc.png',
+  'Sabine Wren': 'images/portraits/sabine.png',
+  'The Mandalorian (Din Djarin)': 'images/portraits/dindjarin.png',
 };
 R.forEach(character => { character.img = IMG[character.n] || ''; });
 
@@ -326,7 +339,28 @@ const ABICON = {
   "Darth Caedus|Aing-Tii Flow-Walking": "move",
   "Darth Caedus|Sith Illusion Disruption": "defdown",
   "Lumiya (Dark Lady of the Sith)|Lightwhip Reach": "fb",
-  "Lumiya (Dark Lady of the Sith)|Lightwhip Entangle": "stun"
+  "Lumiya (Dark Lady of the Sith)|Lightwhip Entangle": "stun",
+
+  "Pre Vizsla|Death Watch Ferocity": "atkup",
+  "Pre Vizsla|Jetpack Strike": "move",
+  "Maul (Shadow Collective)|Predator's Speed": "move",
+  "Maul (Shadow Collective)|Lethal Flurry": "multi",
+  "Canderous Ordo|Mandalorian Survivor": "heal",
+  "Canderous Ordo|Heavy Repeater": "multi",
+
+  "Mandalore the Ultimate|Crusader Dominance": "atkup",
+  "Mandalore the Ultimate|Crusader's Onslaught": "multi",
+
+  "Bo-Katan Kryze|Nite Owl Marksman": "atkup",
+  "Bo-Katan Kryze|Rally the Clans": "atkup",
+  "Sabine Wren|Blasters & Lightsaber": "atkup",
+  "Sabine Wren|Fulcrum's Apprentice": "atkup",
+
+
+  "The Mandalorian (Din Djarin)|Beskar Spear & Amban Rifle": "atkup",
+  "The Mandalorian (Din Djarin)|Whistling Birds": "multi",
+  "Tarre Vizsla|Forger of the Darksaber": "defup",
+  "Tarre Vizsla|Darksaber Strike": "multi"
 };
 R.sort((a,b)=>a.n.localeCompare(b.n));
 

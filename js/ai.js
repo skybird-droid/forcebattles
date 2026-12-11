@@ -26,9 +26,10 @@ const aiWorth = t => 2 + t.d.a + ((t.d.cost || 1) > 1 ? 3 : 0);
 // n Attack dice against t: expected damage (capped at its Health), chance to deal any, chance to defeat it
 function aiHit(u, t, n){
   if (t.st.orb) return {ed:0, hit:0, kill:0};
-  const dd = dDice(t, u), m = 3.5 * (n - dd), sd = Math.sqrt(2.92 * (n + dd)) || 1, z = m / sd;
+  const dd = dDice(t, u), m = 3.5 * (n - dd) + dsB(u) - dsB(t), sd = Math.sqrt(2.92 * (n + dd)) || 1, z = m / sd;
   if (trayaSafe(t)) return {ed:0, hit:0, kill:0};
-  return {ed:Math.min(t.hp, Math.max(0, sd * aiPdf(z) + m * aiCdf(z))), hit:1 - aiCdf((.5 - m) / sd), kill:1 - aiCdf((t.hp - .5 - m) / sd)};
+  const H = t.hp + bkOf(t);
+  return {ed:Math.min(H, Math.max(0, sd * aiPdf(z) + m * aiCdf(z))), hit:1 - aiCdf((.5 - m) / sd), kill:1 - aiCdf((H - .5 - m) / sd)};
 }
 function aiAtkScore(u, t, n, desc){
   if (t.team == u.team) return -aiHit(u, t, n).ed * 2;
@@ -45,6 +46,8 @@ const AI_EPV = {
   e_barrier: (u, t) => [u, t].filter(v => en(v).some(e => dist(e, v) <= 2)).length * 2.2,
   e_orb: u => 1 + en(u).filter(e => dist(e, u) <= 2).length * 1.5 + (u.hp <= u.d.h / 2 ? 2 : 0),
   a_bmcmd: (u, v) => Math.max(0, ...bmTg(v).map(t => aiAtkScore(v, t, 3, ''))),   // the commanded ally's free 3d6 Attack
+  a_rally: u => al(u).filter(v => isMando(v) && dist(u, v) <= 2 && !v.used && !v.st.stun).length * 1.8,   // allies who can still use the +1d6
+
   e_oneforce: u => live(u.team).reduce((x, v) => x + (v === u ? 0 : v.st.stun ? 2.5 : v.used ? 0 : 1.2), 0),
 };
 // best value and target of one Action/Epic ability, or null
@@ -98,7 +101,7 @@ function aiBest(u){
 function aiPos(u){
   const E = en(u); if (!E.length) return 0;
   const near = Math.min(...E.map(v => dist(u, v))), adjN = E.filter(v => dist(u, v) <= 1).length;
-  return -.3 * near - (u.hp <= u.d.h * .35 ? .8 * adjN : 0);
+  return -.3 * near - (u.hp <= u.d.h * .35 ? .8 * adjN : 0) + (G.dsAt && isMando(u) && u.x == G.dsAt[0] && u.y == G.dsAt[1] ? 6 : 0);   // go and claim a dropped Darksaber
 }
 // try every square u can reach and keep the best spot and action
 function aiPlan(u){
@@ -206,7 +209,7 @@ function evalPow(t){
   const U = live(t), E = live(1 - t).filter(e => !trayaSafe(e));
   let hp = 0, off = 0;
   U.forEach(u => {
-    hp += Math.max(0, u.hp);
+    hp += Math.max(0, u.hp) + bkOf(u);
     if (!E.length) return;
     const d = E.reduce((s, e) => s + aiHit(u, e, aDice(u, e)).ed, 0) / E.length;
     off += d * (u.st.stun ? .5 : 1) * (1 + .1 * u.d.abs.length);

@@ -353,3 +353,7 @@ input,select{border-radius:2px!important;background:#060c14!important;border-col
 .eval-num.L{bottom:5px}.eval-num.D{top:5px}
 @media(prefers-reduced-motion:reduce){.eval-fill{transition:none}}
 @media(max-width:700px){.evalwrap{gap:3px;margin:0 -8px;width:calc(100% + 16px);max-width:none}.evalwrap>.board{margin:0;width:auto}.evalbar{flex-basis:16px}.eval-num{font-size:7px}}
+
+/* ===== MANDALORIANS: portrait fallback + dropped Darksaber ===== */
+.board .c .noimg{display:block;font-size:clamp(7px,.85vw,10px);font-weight:800;line-height:1.05;overflow:hidden;word-break:break-word;opacity:.92}
+.board .c .ds-drop{font-size:clamp(14px,2vw,22px);margin:0;filter:drop-shadow(0 0 4px #9fdcff)}
