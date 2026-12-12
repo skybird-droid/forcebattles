@@ -2,13 +2,16 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
+  {date:'Dec 11, 2026', title:'Mandalorian Updates', items:[
+    'Pre Vizsla, Canderous Ordo, Mandalore the Ultimate, Bo-Katan Kryze, Sabine Wren and The Mandalorian (Din Djarin) are now Non-Force Sensitive. Tarre Vizsla and Maul (Shadow Collective) still use the Force.',
+    'Pre Vizsla, Mandalore the Ultimate and Tarre Vizsla now have portraits.',
+  ]},
   {date:'Dec 10, 2026', title:'Mandalorians, the Solo Twins, Darth Caedus and Lumiya', items:[
     'New faction: Mandalorian. New Light Side: Bo-Katan Kryze, Sabine Wren, The Mandalorian (Din Djarin) and Tarre Vizsla. New Dark Side: Pre Vizsla, Maul (Shadow Collective), Canderous Ordo and Mandalore the Ultimate. 88 characters are now available.',
     "Beskar: a new stat next to Health for some Mandalorians. It's an extra armor bar that Attack damage has to break first. While it lasts they shrug off 1-damage Attacks. It can't be healed, and unblockable Force damage goes straight past it.",
     'The Darksaber: a squad of four Mandalorians brings the Darksaber, and a random one of them starts with it. Tarre Vizsla always starts with it, in any squad. The holder adds +2 to their Attack and Defense totals, and Mandalorian allies within 2 spaces add +1.',
     "Whoever defeats the Darksaber holder claims it. If neither of them is a Mandalorian, it drops to the ground and the first Mandalorian to step onto that square picks it up.",
     "Mandalorian faction bonus, This Is the Way: the Darksaber always starts in your squad, and your allies get +1d6 Attack against an enemy who holds it.",
-    'Pre Vizsla, Mandalore the Ultimate and Tarre Vizsla now have portraits.',
     'New Light Side: Jacen Solo and Jaina Solo (Sword of the Jedi). New Dark Side: Darth Caedus and Lumiya (Dark Lady of the Sith).',
     "Twin Bond: fielded together, Jacen and Jaina both get +1d6 Attack and +1d6 Defense. When Jaina attacks an adjacent enemy, Jacen gets +1d6 on his next attack against it, and when Jacen is hurt, Jaina gets +1d6 Attack on her next activation.",
     "Jacen's Force Meld Strike ignores enemy Defense bonuses while Jaina is within 2 spaces. Jaina's Relentless Duelist is a 4d6 Attack that Stuns if the target rolls any 1s on Defense.",
