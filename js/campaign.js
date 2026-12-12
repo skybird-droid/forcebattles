@@ -137,6 +137,7 @@ function cpPick(id){
   if (!CPV.squad.length) CPV.squad = CP.order.filter(free).slice(0, m.slots);
   render(); const b = document.getElementById('cp-brief'); if (b && b.scrollIntoView) b.scrollIntoView({behavior:'smooth', block:'start'});
 }
+function cpClear(){ CPV.squad = []; render() }
 function cpToggle(k){
   const n = CP.order[k], m = cpMission(CP.nodes[CPV.node].m), i = CPV.squad.indexOf(n);
   if (i >= 0) CPV.squad.splice(i, 1); else if (CPV.squad.length < m.slots) CPV.squad.push(n);
@@ -363,6 +364,7 @@ function cpBriefHtml(){
       <div><h4>Enemies</h4>${enemies || '<p>None</p>'}${guests.length ? `<h4>Fighting alongside you</h4><div class="cp-wave">${guests.map(n => `<div class="cp-chip">${cpPortrait(n)}${esc(cpShort(n))}</div>`).join('')}</div>` : ''}</div></div>
     ${blocked ? '' : !m.slots ? `<h4>Your squad</h4><p>${esc(guests.map(cpShort).join(' and '))} must face this alone.</p>
     <button class="btn-primary btn-wide" ${canGo ? '' : 'disabled'} onclick="cpStart()">Enter the portal</button>` : `<h4>Your squad <small>(choose up to ${m.slots}${m.minSquad ? `, at least ${m.minSquad}` : ''})</small></h4><div class="cp-squad">${roster.map(n => { const on = CPV.squad.includes(n), lv = cpLevel(n); return `<button class="cp-pick${on ? ' on' : ''}" ${!on && full ? 'disabled' : ''} aria-pressed="${on}" onclick="cpToggle(${CP.order.indexOf(n)})">${cpPortrait(n)}<span><b>${esc(cpShort(n))}</b><small>Level ${lv} · ${Math.min(lv, cpAbs(n).length)}/${cpAbs(n).length} abilities</small></span></button>` }).join('') || `<p>Every one of your ${S.who} is already fighting in this mission.</p>`}</div>
+    <button class="btn-wide" ${CPV.squad.length ? '' : 'disabled'} onclick="cpClear()">✖ Clear selected</button>
     <button class="btn-primary btn-wide" ${canGo ? '' : 'disabled'} onclick="cpStart()">Enter the portal · ${CPV.squad.length}/${m.slots}</button>`}</section>`;
 }
 function cpRosterHtml(){

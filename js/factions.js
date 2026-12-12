@@ -9,6 +9,7 @@ const FACTIONS = [
   {n:'Inquisitorius', tier:'sub', icon:'inquisitor', key:'inq', bonus:'Hunting Pack', desc:'All allies gain +1d6 Attack against targets that are Stunned or holding Taunt.'},
   {n:'Imperial Remnant', tier:'sub', icon:'empire', key:'remnant', bonus:'Desperate Salvage', desc:'When an ally is reduced to 0 Health, all surviving allies immediately recover 2 Health and gain +1d6 Defense for the rest of the round.'},
   {n:'Sith Triumvirate', tier:'sub', icon:'sith', key:'triv', bonus:'Triumvirate Drain', desc:'Whenever an enemy takes damage from one of your Actions or Epic Actions, all allies recover 1 Health.'},
+  {n:'Spectres', tier:'sub', icon:'spectre.webp', key:'spec', bonus:'Ghost Crew Cell', desc:'Whenever an ally Attacks an enemy that is already engaged with another ally, they gain +1d6 Attack and ignore enemy Taunt effects.'},
   // Main Factions
   {n:'Galactic Republic', tier:'main', icon:'galacticrepublic', key:'gr', bonus:'Disciplined Defense', desc:'All allies gain +1d6 Defense while engaged with an enemy.'},
   {n:'Imperial', tier:'main', icon:'empire', key:'imp', bonus:'Tactical Supremacy', desc:'All Action cooldowns are reduced by 1 round (to a minimum of 1 round).'},
@@ -29,7 +30,7 @@ const FACTIONS = [
   // Origins (checked last)
   {n:'Clone', tier:'origin', icon:'clone', key:'clone', bonus:'Batch Respawn', desc:'The first time a Clone ally is defeated, they respawn at their starting space with 4 Health at the start of the next round.'},
   {n:'Night', tier:'origin', icon:'nightsisters', key:'night', bonus:"Sisters' Respite", desc:'Whenever an ally uses an Action, they deal 1 unblockable damage to every adjacent enemy and recover 1 Health.'},
-  {n:'Non-Force Sensitive', tier:'origin', icon:'', key:'nfs', bonus:'Anti-Force', desc:'All allies are immune to Stun.'},
+  {n:'Non-Force Sensitive', tier:'origin', icon:'nonforceuser.webp', key:'nfs', bonus:'Anti-Force', desc:'All allies are immune to Stun.'},
 ];
 const FAC = Object.fromEntries(FACTIONS.map((f, i) => [f.n, Object.assign({i}, f)]));
 const tagRank = t => FAC[t] ? FTIER[FAC[t].tier] * 100 + FAC[t].i : 999;

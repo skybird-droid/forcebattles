@@ -232,3 +232,14 @@ MANDALORIANS (Dec 10, 2026) — NETVER '11'
 - Portraits not added yet: tiles without d.img show the short name (.noimg).
 - Beskar is a stat (R field bk), not an ability; its rules live in How to play. Sabine's Paint Bomb was removed (she has two passives).
 - Icon names may include an extension (e.g. 'mandalorian.webp'); iconSrc/facIconSrc only append .png when there is none.
+
+Dec 12, 2026
+- X2 (Light: Clone, Jedi, Rebel Alliance) and X1 (Dark: Clone, Dark Jedi, Imperial Remnant). Keys hotr/a_mustafar and ambit/a_lava.
+  a_lava uses a new 3-round cooldown set (CD3). Lava burn is st.lava, resolved at round end before the round counter advances.
+  X2's stun immunity is st.nostun, cleared at round reset.
+- Spectres faction (sub tier, key spec): Ezra, Kanan, Ahsoka (Fulcrum), Sabine. +1d6 Attack and Taunt ignored vs an enemy adjacent to another ally.
+- Ezra's Call of the Purrgil targets enemies that are Stunned or have already acted (used) this round.
+- Caedus lost Imperial Remnant; Maul (Shadow Collective) swapped Sith for Night.
+- Darksaber holder's basic attack uses images/icons/attack-darksaber.webp.
+- Clear selected buttons: clearPicks() (local / VS CPU), lobbyClear() (online), cpClear() (campaign).
+- NETVER 13.

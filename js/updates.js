@@ -2,6 +2,17 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
+  {date:'Dec 12, 2026', title:'X1 and X2, the Spectres and Clear Selected', items:[
+    'New Light Side: X2. New Dark Side: X1. 90 characters are now available.',
+    "X2's Heart of the Rebellion gives +1d6 Attack while he's next to a Dark Jedi, Sith or Imperial Remnant enemy, and lets him ignore Taunt to reach X1. Mustafar Duelist's Resolve hits for 3d6, then makes him immune to Stun for the round and lets him move 2 spaces away.",
+    "X1's Lava-Forge Crush hits for 4d6. On 2 or more damage the target is Stunned and takes 1 more damage at the end of the round. Dark Lord's Ambition heals him 2 and speeds up that cooldown whenever he defeats an enemy or an Imperial Remnant ally near him falls.",
+    'New faction: Spectres (Ezra Bridger, Kanan Jarrus, Ahsoka Tano (Fulcrum) and Sabine Wren). Ghost Crew Cell: attacking an enemy that another ally is already fighting gives +1d6 Attack and ignores Taunt.',
+    "Ezra's Call of the Purrgil now works on any exhausted enemy: one that is Stunned or has already acted this round.",
+    'Darth Caedus is no longer Imperial Remnant. Maul (Shadow Collective) is now Night instead of Sith.',
+    'Non-Force Sensitive and Spectres now have faction icons.',
+    'Whoever holds the Darksaber gets a Darksaber icon on their basic attack.',
+    'Every squad builder (Local, VS Computer, Online and the Campaign portal squad) now has a Clear selected button.',
+  ]},
   {date:'Dec 11, 2026', title:'Mandalorian Updates and Status Display', items:[
     'Pre Vizsla, Canderous Ordo, Mandalore the Ultimate, Bo-Katan Kryze, Sabine Wren and The Mandalorian (Din Djarin) are now Non-Force Sensitive. Tarre Vizsla and Maul (Shadow Collective) still use the Force.',
     'Pre Vizsla, Mandalore the Ultimate and Tarre Vizsla now have portraits.',
