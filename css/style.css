@@ -357,3 +357,19 @@ input,select{border-radius:2px!important;background:#060c14!important;border-col
 /* ===== MANDALORIANS: portrait fallback + dropped Darksaber ===== */
 .board .c .noimg{display:block;font-size:clamp(7px,.85vw,10px);font-weight:800;line-height:1.05;overflow:hidden;word-break:break-word;opacity:.92}
 .board .c .ds-drop{font-size:clamp(14px,2vw,22px);margin:0;filter:drop-shadow(0 0 4px #9fdcff)}
+/* buffs & debuffs: grouped chips on the info card, corner markers on board tiles */
+.c.U{position:relative}
+.stmks{position:absolute;top:2px;right:2px;display:flex;flex-direction:column;gap:1px;pointer-events:none}
+.stmk{font-size:clamp(7px,.8vw,10px);line-height:1;padding:1px 3px;border-radius:3px;font-weight:800;text-shadow:none;color:#fff}
+.stmk.good{background:#1f9d62e6}.stmk.bad{background:#c8384ae6}
+.stbox{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.stbox.stnone{font-size:12px;color:var(--muted,#999);font-style:italic}
+.strow{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.stlab{font-size:11px;font-weight:800;min-width:66px;text-transform:uppercase;letter-spacing:.04em}
+.stlab.good{color:#4fd896}.stlab.bad{color:#ff7a8a}.stlab.neu{color:var(--muted,#999)}
+.stchip{font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid;line-height:1.5}
+.stchip.good{background:#1f9d6222;border-color:#4fd89666;color:#9ff0c8}
+.stchip.bad{background:#c8384a22;border-color:#ff7a8a66;color:#ffb3bc}
+.stchip.neu{background:#ffffff0f;border-color:#ffffff33}
+:root[data-theme="light"] .stchip.good{color:#11643c}:root[data-theme="light"] .stchip.bad{color:#9a1f30}
+:root[data-theme="light"] .stlab.good{color:#178a52}:root[data-theme="light"] .stlab.bad{color:#c8384a}

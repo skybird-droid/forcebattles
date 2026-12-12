@@ -2,9 +2,14 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
-  {date:'Dec 11, 2026', title:'Mandalorian Updates', items:[
+  {date:'Dec 11, 2026', title:'Mandalorian Updates and Status Display', items:[
     'Pre Vizsla, Canderous Ordo, Mandalore the Ultimate, Bo-Katan Kryze, Sabine Wren and The Mandalorian (Din Djarin) are now Non-Force Sensitive. Tarre Vizsla and Maul (Shadow Collective) still use the Force.',
     'Pre Vizsla, Mandalore the Ultimate and Tarre Vizsla now have portraits.',
+    "Buffs and debuffs now show together on a character's card, split into green Buffs and red Debuffs. Characters on the board also get small ▲ and ▼ markers in the corner, so you can see who is buffed or debuffed without clicking.",
+    "Passive and faction bonuses now show there too while they're active, like Soresu Harmony, Battle Meditation Aura, Channel the Dark or Harmonious Will. If the bonus comes from another character, it says who (for example \"Soresu Harmony from Luminara Unduli\"), and enemy auras like Corrupted Meditation show as debuffs.",
+    "Passives that restrict or weaken enemies show up as debuffs too: Darth Vader's Intimidation, Darth Sidious's Master Manipulator, Darth Wyyrlok III's Sith Sorcery Aura and Jedi Master Luke's Force Projection. You also get a warning when standing next to Vader or Wyyrlok will weaken a character at the start of its turn.",
+    "Ability buffs like Sith Hatred, Dyad Echo, Split Saber Flurry, Battle Meditation and Strike Me Down now show on the card as well.",
+    "Fixed: Kanan Jarrus's Protective Beacon now really gives adjacent allies +1d6 Defense while he holds Taunt.",
   ]},
   {date:'Dec 10, 2026', title:'Mandalorians, the Solo Twins, Darth Caedus and Lumiya', items:[
     'New faction: Mandalorian. New Light Side: Bo-Katan Kryze, Sabine Wren, The Mandalorian (Din Djarin) and Tarre Vizsla. New Dark Side: Pre Vizsla, Maul (Shadow Collective), Canderous Ordo and Mandalore the Ultimate. 88 characters are now available.',

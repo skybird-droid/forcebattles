@@ -25,7 +25,7 @@ if(k(a,'padawan')&&live(a.team).some(v=>v.d.n==='Qui-Gon Jinn'))n++;if(k(a,'depa
 // faction bonuses (js/factions.js)
 if(fbU(a,'inq')&&(d.st.stun||isT(d)))n++;if(fbU(a,'or')&&G.round==1)n++;if(a.spark)n++;if(fbU(a,'sep')&&al(a).some(v=>dist(v,d)<=1))n++;if(fbU(a,'fo')&&!a.atkd)n++;if(a.st.cmd)n++;if(fbU(a,'merc')&&G.bounty&&G.bounty[a.team]===d.id)n++;if(fbU(a,'sith'))n+=1+(a.rage||0);if(fbU(a,'dj')&&G.dj&&G.dj[a.team]=='a')n++;
 return Math.max(0,n)}
-function dDice(d,a){if(d.st.shat)return 0;if(k(a,'vsight'))return Math.max(0,d.d.d-(d.st.conq?1:0)-(d.st.exp?1:0)-(d.st.illu?1:0));let n=d.d.d;if(twinOn(d,'tbjacen'))n++;if(d.st.chg)n++;if(k(d,'forger')&&G.ds===d.id)n++;if(d.st.illu)n--;if(k(d,'soresu')&&en(d).some(v=>dist(d,v)<=1))n++;if(G.ben[d.team])n++;if(d.st.absorb||d.st.stance)n++;if(has(d,'Inquisitorius')&&al(d).some(v=>has(v,'Inquisitorius')&&dist(v,d)<=1&&(k(d,'syn')||k(v,'syn'))))n++;if(d.st.conq)n--;if(d.st.tact)n++;if((has(a,'Sith')||has(a,'Sith Empire'))&&live(a.team).some(v=>k(v,'corrupt')&&dist(v,d)<=1))n--;if(d.st.fort)n++;if(k(d,'fsight'))n++;if(live(d.team).some(v=>v!=d&&k(v,'beacon')&&v.st.taunt&&dist(v,d)<=1))n++;n+=d.st.barrier||0;if(live(d.team).some(v=>v!=d&&k(v,'harmony')&&dist(v,d)<=1))n++;if(k(d,'size'))n++;if(d.st.exp)n--;if(d.st.web)n--;if((has(d,'New Republic')||has(d,'Jedi'))&&live(d.team).some(v=>v!==d&&k(v,'guidance')&&dist(v,d)<=2))n++;if((has(d,'Old Republic')||has(d,'Jedi'))&&live(d.team).some(v=>v!==d&&k(v,'resolve')&&dist(v,d)<=2&&en(v).some(e=>dist(e,v)<=1)))n++;if(d.st.conceal)n+=2;if((has(d,'Old Republic')||has(d,'Jedi'))&&live(d.team).some(v=>v!==d&&k(v,'nomi')&&dist(v,d)<=3))n++;if(d.st.cdef)n++;
+function dDice(d,a){if(d.st.shat)return 0;if(k(a,'vsight'))return Math.max(0,d.d.d-(d.st.conq?1:0)-(d.st.exp?1:0)-(d.st.illu?1:0));let n=d.d.d;if(twinOn(d,'tbjacen'))n++;if(d.st.chg)n++;if(k(d,'forger')&&G.ds===d.id)n++;if(d.st.illu)n--;if(k(d,'soresu')&&en(d).some(v=>dist(d,v)<=1))n++;if(G.ben[d.team])n++;if(d.st.absorb||d.st.stance)n++;if(has(d,'Inquisitorius')&&al(d).some(v=>has(v,'Inquisitorius')&&dist(v,d)<=1&&(k(d,'syn')||k(v,'syn'))))n++;if(d.st.conq)n--;if(d.st.tact)n++;if((has(a,'Sith')||has(a,'Sith Empire'))&&live(a.team).some(v=>k(v,'corrupt')&&dist(v,d)<=1))n--;if(d.st.fort)n++;if(k(d,'fsight'))n++;if(live(d.team).some(v=>v!=d&&k(v,'a_beacon')&&v.st.taunt&&!v.st.tfrom&&dist(v,d)<=1))n++;n+=d.st.barrier||0;if(live(d.team).some(v=>v!=d&&k(v,'harmony')&&dist(v,d)<=1))n++;if(k(d,'size'))n++;if(d.st.exp)n--;if(d.st.web)n--;if((has(d,'New Republic')||has(d,'Jedi'))&&live(d.team).some(v=>v!==d&&k(v,'guidance')&&dist(v,d)<=2))n++;if((has(d,'Old Republic')||has(d,'Jedi'))&&live(d.team).some(v=>v!==d&&k(v,'resolve')&&dist(v,d)<=2&&en(v).some(e=>dist(e,v)<=1)))n++;if(d.st.conceal)n+=2;if((has(d,'Old Republic')||has(d,'Jedi'))&&live(d.team).some(v=>v!==d&&k(v,'nomi')&&dist(v,d)<=3))n++;if(d.st.cdef)n++;
 if(d.mourn)n++;if(k(d,'depa')&&live(d.team).some(v=>v.d.n==='Mace Windu'))n++;if(d.d.n==='Mace Windu'&&live(d.team).some(v=>v!==d&&k(v,'depa')))n++;if(d.st.deflect&&d.st.taunt)n++;if(d.st.allj)n+=2;if(r2(d))n+=2;
 if(d.st.salv)n++;if(fbU(d,'gr')&&en(d).some(v=>dist(d,v)<=1))n++;if(fbU(d,'or')&&G.round==1)n++;if(d.spark)n++;if(d.st.dd)n--;if(fbU(d,'jedi'))n++;if(fbU(d,'dj')&&G.dj&&G.dj[d.team]=='d')n++;
 return Math.max(0,n)}
@@ -238,7 +238,59 @@ else if(eng&&!s.dead&&fbU(s,'rebel')&&G.hr[s.team]!=G.round&&reach(s,1,1).size>1
 function dyad(s){en(s).forEach(v=>{if(k(v,'dyad')&&dist(v,s)<=3){v.st.hate=1;log(`${v.d.n}: Dyad Echo! +1d6 on her next Attack this round`)}})}
 function doAb(key){const s=G.sel,a=AB[key];if(cdLeft(s,key))return;G.abSnap={ep:s.ep,eps:s.eps&&{...s.eps},extra:s.extra,fl:s.fl,rage:s.rage,cd:s.cd&&{...s.cd}};if(a.ep){s.ep=1;if(s.eps)s.eps[key]=1}else{s.cd=s.cd||{};s.cd[key]=G.round+abCd(key,s)+1}G.abKey=key;if(key=='e_transfer')return doRevive();if(key=='e_rage'||key=='e_flurry'){dyad(s);s.extra=1;if(key=='e_flurry')s.fl=1;return key=='e_rage'?skyJoin(s,doAtk):doAtk()}if(!a.tg||a.inst){dyad(s);a.go(s);return finish()}
 G.mode='tg';G.tg=a.atk?tf(s,a.tg(s)):a.tg(s);G.go=t=>{log(`${s.d.n}: ${a.l.split(' (')[0]} → ${t.d.n}`);dyad(s);if(a.go(s,t)!==1)finish();else render()};render()}
-const stTxt=u=>[u.st.stun&&'Stunned',u.st.exp&&'Exposed (-1d6 Def)',u.st.absorb&&'+1d6 Def (Absorb)',isT(u)&&'🎯 Taunt',u.st.barrier&&'+2d6 Def (Barrier)',u.st.stance&&'+1d6 Def (Stance)',u.st.cd&&'Counter: 2 dmg to attackers',u.st.nopas&&'Passives severed',u.st.illu&&'-1d6 Def (Sith Illusion)',u.st.rally&&'+1d6 Attack (Rally the Clans)',u.st.chg&&'+1d6 Attack and Defense (Front-Line Charge)',dsHolder()===u&&(isMando(u)?'🗡 Darksaber: +2 to Attack and Defense totals':'🗡 Darksaber: +1 to Attack and Defense totals'),dsHolder()!==u&&dsB(u)==1&&'+1 to Attack and Defense totals (Darksaber nearby)',u.st.twinT!=null&&'+1d6 Attack vs marked target (Twin Bond)',u.st.twinR&&'+1d6 Attack this activation (Twin Bond)',u.st.cdef&&'+1d6 Def (Clone Strike)',u.st.sever&&'Severed (no passives or abilities)',u.st.focus&&'+1d6 Attack (Focus)',u.st.disarm&&'-1d6 Attack (Disarm)',u.st.marked&&'Marked (+1d6 Attack for foes)',u.st.seek&&'Marked by ID9',u.st.shat&&'Shattered (0d6 Def)',u.st.nopatk&&'Cannot Attack',u.st.short&&'Base Attack 1d6',u.st.tact&&'+1d6 Def (Revan)',u.st.fort&&'+1d6 Def (round)',G.ben[u.team]&&'+1d6 Def (Ben)',u.mourn&&'+1d6 Def (grief)',u.st.deflect&&u.st.taunt&&'+1d6 Def vs attacks (Deflection)',u.st.allj&&'+2d6 Attack and Defense (All the Jedi)',u.st.frz&&'Frozen (+1d6 Attack for Dark Side)',u.st.orb&&'Immune (Orbalisk Armor)',u.st.ofa&&'+1d6 Attack (One with the Force)',u.st.conceal&&'Concealed (+2d6 Def, hard to target)',u.st.aurad&&'-1d6 Attack (Sorcery Aura)',u.st.web&&'Betrayal\'s Web (-1d6 Def)',u.st.salv&&'+1d6 Def (Salvage)',u.st.cmd&&'+1d6 on next Attack (Command)',u.st.dd&&'-1d6 Def on next attack (Dark Dominion)',u.spark&&'+1d6 Attack and Defense (Spark of Hope)',u.rage&&`+${u.rage}d6 Attack (Dark Side Rage)`,G.bounty&&G.bounty.includes(u.id)&&'Marked by Cutthroat Contracts',fbk(u.team)=='dj'&&`+1d6 ${G.dj[u.team]=='a'?'Attack':'Defense'} (Unpredictable Power)`,u.ep&&'Epic used'].filter(Boolean).join(' · ');
+const stList=u=>[u.st.stun&&'Stunned',u.st.exp&&'Exposed (-1d6 Def)',u.st.absorb&&'+1d6 Def (Absorb)',isT(u)&&'🎯 Taunt',u.st.barrier&&'+2d6 Def (Barrier)',u.st.stance&&'+1d6 Def (Stance)',u.st.cd&&'Counter: 2 dmg to attackers',u.st.nopas&&'Passives severed',u.st.illu&&'-1d6 Def (Sith Illusion)',u.st.rally&&'+1d6 Attack (Rally the Clans)',u.st.chg&&'+1d6 Attack and Defense (Front-Line Charge)',dsHolder()===u&&(isMando(u)?'🗡 Darksaber: +2 to Attack and Defense totals':'🗡 Darksaber: +1 to Attack and Defense totals'),dsHolder()!==u&&dsB(u)==1&&'+1 to Attack and Defense totals (Darksaber nearby)',u.st.twinT!=null&&'+1d6 Attack vs marked target (Twin Bond)',u.st.twinR&&'+1d6 Attack this activation (Twin Bond)',u.st.cdef&&'+1d6 Def (Clone Strike)',u.st.sever&&'Severed (no passives or abilities)',u.st.focus&&'+1d6 Attack (Focus)',u.st.disarm&&'-1d6 Attack (Disarm)',u.st.marked&&'Marked (+1d6 Attack for foes)',u.st.seek&&'Marked by ID9',u.st.shat&&'Shattered (0d6 Def)',u.st.nopatk&&'Cannot Attack',u.st.short&&'Base Attack 1d6',u.st.tact&&'+1d6 Def (Revan)',u.st.fort&&'+1d6 Def (round)',G.ben[u.team]&&'+1d6 Def (Ben)',u.mourn&&'+1d6 Def (grief)',u.st.deflect&&u.st.taunt&&'+1d6 Def vs attacks (Deflection)',u.st.allj&&'+2d6 Attack and Defense (All the Jedi)',u.st.frz&&'Frozen (+1d6 Attack for Dark Side)',u.st.orb&&'Immune (Orbalisk Armor)',u.st.ofa&&'+1d6 Attack (One with the Force)',u.st.conceal&&'Concealed (+2d6 Def, hard to target)',u.st.aurad&&'-1d6 Attack (Sorcery Aura)',u.st.web&&'Betrayal\'s Web (-1d6 Def)',u.st.salv&&'+1d6 Def (Salvage)',u.st.cmd&&'+1d6 on next Attack (Command)',u.st.dd&&'-1d6 Def on next attack (Dark Dominion)',u.spark&&'+1d6 Attack and Defense (Spark of Hope)',G.bounty&&G.bounty.includes(u.id)&&'Marked by Cutthroat Contracts',fbk(u.team)=='dj'&&`+1d6 ${G.dj[u.team]=='a'?'Attack':'Defense'} (Unpredictable Power)`,u.ep&&'Epic used'].filter(Boolean);
+// passive and faction bonuses that are switched on for u right now (its own, or auras from allies and enemies)
+const pasFx=u=>{const o=[],sn=v=>v.d.n.replace(/ \(.*/,''),A=live(u.team).filter(v=>v!==u),E=live(1-u.team),
+from=(key,r,f)=>A.find(v=>k(v,key)&&dist(v,u)<=r&&(!f||f(v))),add=(t,v)=>o.push(v?`${t.slice(0,-1)} from ${sn(v)})`:t);let v;
+if(k(u,'dark')&&u.hp<=4)add('+1d6 Attack (Channel the Dark)');
+if(k(u,'strike')&&u.hp<=4)add('+1d6 Attack (Strike Me Down)');
+if(k(u,'fallen')&&!A.some(w=>dist(w,u)<=1))add('+1d6 Attack (Fallen Power)');
+if(k(u,'bond')&&(v=A.find(isLuke)))add('+1d6 Attack (Battle Bond)',v);
+if(isLuke(u)&&(v=A.find(w=>k(w,'bond'))))add('+1d6 Attack (Battle Bond)',v);
+if(k(u,'passion')&&(adj(u).length>=2||A.some(w=>w.d.n==='Exar Kun')))add('+1d6 Attack (Fallen Passion)');
+if(k(u,'padawan')&&(v=A.find(w=>w.d.n==='Qui-Gon Jinn')))add('+1d6 Attack (Master & Apprentice)',v);
+if(twinOn(u,'tbjaina'))add('+1d6 Attack (Twin Bond)');
+if(twinOn(u,'tbjacen'))add('+1d6 Def (Twin Bond)');
+if(r2(u))add('+2d6 Attack and Defense (Rule of Two)');
+if(u.d.token&&(v=G.u.find(w=>w.id===u.owner))&&k(v,'lsab'))add(`+${sabersOf(v).length}d6 Attack (Floating Lightsabers)`);
+if((has(u,'New Republic')||has(u,'Jedi'))&&(v=from('instr',2)))add('+1d6 Attack (Combat Instructor)',v);
+if(has(u,'One Sith')&&(v=from('dragon',3,w=>E.some(e=>dist(e,w)<=1))))add("+1d6 Attack (Dragon's Will)",v);
+if(has(u,'Night')&&(v=from('magick',3)))add('+1d6 Attack (Magick Infusion)',v);
+if(k(u,'soresu')&&adj(u).length)add('+1d6 Def (Soresu Master)');
+if(k(u,'fsight'))add('+1d6 Def (Force Sight)');
+if(k(u,'size'))add('+1d6 Def (Size Matters Not)');
+if(k(u,'forger')&&G.ds===u.id)add('+1d6 Def (Forger of the Darksaber)');
+if(k(u,'depa')&&(v=A.find(w=>w.d.n==='Mace Windu')))add('+1d6 Def (Master & Apprentice)',v);
+if(u.d.n==='Mace Windu'&&(v=A.find(w=>k(w,'depa'))))add('+1d6 Def (Master & Apprentice)',v);
+if(has(u,'Inquisitorius')&&(v=A.find(w=>has(w,'Inquisitorius')&&dist(w,u)<=1&&(k(u,'syn')||k(w,'syn')))))add('+1d6 Def (Inquisitorius Synergy)',v);
+if((v=from('a_beacon',1,w=>w.st.taunt&&!w.st.tfrom)))add('+1d6 Def (Protective Beacon)',v);
+if((v=from('harmony',1)))add('+1d6 Def (Soresu Harmony)',v);
+if((has(u,'New Republic')||has(u,'Jedi'))&&(v=from('guidance',2)))add("+1d6 Def (Grand Master's Guidance)",v);
+if((has(u,'Old Republic')||has(u,'Jedi'))&&(v=from('resolve',2,w=>E.some(e=>dist(e,w)<=1))))add("+1d6 Def (Grand Master's Resolve)",v);
+if((has(u,'Old Republic')||has(u,'Jedi'))&&(v=from('nomi',3)))add('+1d6 Def (Battle Meditation Aura)',v);
+if((v=E.find(w=>k(w,'corrupt')&&dist(w,u)<=1)))add('-1d6 Def vs Sith attackers (Corrupted Meditation)',v);
+if(u.st.hate)add(`+1d6 on next Attack (${k(u,'hate')?'Sith Hatred':k(u,'cathar')?'Cathar Rage':k(u,'temper')?'Unstable Temper':k(u,'dyad')?'Dyad Echo':'Force Bond Echo'})`);
+if(u.fl)add('+1d6 Attack this activation (Split Saber Flurry)');
+if(u.dmark&&u.dmark.r==G.round&&(v=G.u.find(w=>w.id===u.dmark.id))&&!v.dead)add(`+1d6 on next Attack vs ${sn(v)} (Master & Apprentice)`);
+if(u.st.sm)add('Strike Me Down: allies answer if he falls');
+if((has(u,'Old Republic')||has(u,'Jedi'))&&!u.atkd&&(v=live(u.team).find(w=>k(w,'medit'))))add('+1 to first Attack total this round (Battle Meditation)',v===u?null:v);
+v=live().find(w=>w!==u&&k(w,'intim')&&dist(w,u)<=1);
+if(u.intim)add('-1 to each Attack die this turn (Intimidation)',v);else if(v&&!u.used&&G.sel!==u)add('-1 to each Attack die if it starts its turn here (Intimidation)',v);
+if(!u.st.aurad&&!u.used&&G.sel!==u&&(v=E.find(w=>k(w,'sorcery')&&dist(w,u)<=1)))add('-1d6 Attack if it starts its turn here (Sith Sorcery Aura)',v);
+if((v=E.find(w=>k(w,'manip')&&dist(w,u)<=1)))add('Can only Attack: no abilities or Epics (Master Manipulator)',v);
+if((v=E.find(w=>k(w,'proj')&&dist(w,u)>1&&dist(w,u)<=(u.d.mv||4)+1)))add('Must stop moving once next to him (Force Projection)',v);
+const fb=G.fb&&G.fb[u.team],fn=fb?fb.bonus:'';
+if(fbU(u,'sith'))add(`+${1+(u.rage||0)}d6 Attack (${fn})`);
+if(fbU(u,'jedi'))add(`+1d6 Def (${fn})`);
+if(fbU(u,'or')&&G.round==1)add(`+1d6 Attack and Defense (${fn})`);
+if(fbU(u,'gr')&&adj(u).length)add(`+1d6 Def (${fn})`);
+if(fbU(u,'fo')&&!u.atkd)add(`+1d6 Attack on first Attack this round (${fn})`);
+return o};
+const stAll=u=>stList(u).concat(pasFx(u));
+const stTxt=u=>stAll(u).join(' · ');
+const ST_BAD=/^(-|Can only|Must stop|Stunned|Exposed|Passives severed|Severed|Marked|Shattered|Cannot Attack|Base Attack|Frozen|Betrayal)/,ST_GOOD=/^(\+|🗡|Counter|Immune|Concealed)/;
+const stKind=t=>ST_BAD.test(t)?'bad':ST_GOOD.test(t)?'good':'neu';
+const stGroups=u=>{const g={good:[],bad:[],neu:[]};stAll(u).forEach(t=>g[stKind(t)].push(t));return g};
 function parseAbs(r){const out=[],re=/(Passive|Action|Epic) ([^:]+): ([\s\S]*?)(?=\s(?:Passive|Action|Epic) [^:]+: |$)/g;let m;
 while((m=re.exec(r.x)))out.push({type:m[1],name:m[2].trim(),desc:m[3].trim()});
 const ak=r.k.filter(q=>/^a_/.test(q)),ek=r.k.filter(q=>/^e_/.test(q));let ai=0,ei=0;
@@ -269,7 +321,9 @@ h+=abBtn({name:a.name,type:abType(a.key,epic,u),desc:a.desc,cls:epic?'epic':'act
 const f=G.fb&&G.fb[u.team];if(f)h+=abBtn({name:f.bonus,type:`Faction Bonus (${f.n})`,desc:f.desc,cls:'pas fac',icon:FAC[f.n].icon?'factionicons/'+FAC[f.n].icon:sideIc(u.d),note:u.st.sever||u.st.nopas?'Severed: inactive this round.':'Your whole squad shares this faction.'});
 return h+'</div>'}
 const fxDis=u=>k(u,'dis');
-const info=u=>`<div class="card"><b>${u.d.n}</b> (${u.d.token?'Token':u.d.t.join(', ')||'No faction'})<br>HP ${u.hp}/${u.d.h}${u.d.bk?` · Beskar ${bkOf(u)}/${u.d.bk}`:''} · Attack ${u.d.a}d6 · Defense ${u.d.d}d6<br><i>${stTxt(u)}</i></div>`;
+const info=u=>`<div class="card"><b>${u.d.n}</b> (${u.d.token?'Token':u.d.t.join(', ')||'No faction'})<br>HP ${u.hp}/${u.d.h}${u.d.bk?` · Beskar ${bkOf(u)}/${u.d.bk}`:''} · Attack ${u.d.a}d6 · Defense ${u.d.d}d6${stHtml(u)}</div>`;
+const stHtml=u=>{const g=stGroups(u),row=(k,l)=>g[k].length?`<div class="strow"><span class="stlab ${k}">${l}</span>${g[k].map(t=>`<span class="stchip ${k}">${esc(t)}</span>`).join('')}</div>`:'';const r=row('good','▲ Buffs')+row('bad','▼ Debuffs')+row('neu','Other');return r?`<div class="stbox">${r}</div>`:'<div class="stbox stnone">No buffs or debuffs</div>'};
+const stMarks=u=>{const g=stGroups(u);return (g.good.length?`<span class="stmk good" title="${g.good.length} buff${g.good.length>1?'s':''}">▲${g.good.length>1?g.good.length:''}</span>`:'')+(g.bad.length?`<span class="stmk bad" title="${g.bad.length} debuff${g.bad.length>1?'s':''}">▼${g.bad.length>1?g.bad.length:''}</span>`:'')};
 const pk=(t,i)=>{const a=P[t],j=a.indexOf(i);if(j>=0)a.splice(j,1);else if(squadCost(a)+R[i].cost<=SQUAD_SIZE)a.push(i);render()};
 const rand=()=>{[0,1].forEach(t=>{P[t]=randSquad(t?'D':'L')});render()};
 function setPickSearch(v){PICK_SEARCH=v;const el=document.activeElement,pos=el&&typeof el.selectionStart==='number'?el.selectionStart:v.length;if(LOBBY.mode=='squads'||(typeof NET!=='undefined'&&NET&&LOBBY.phase==='pick'))render();else selectScreen();const next=document.querySelector('.pick-search input');if(next){next.focus();try{next.setSelectionRange(pos,pos)}catch(_){}}}
@@ -290,7 +344,7 @@ h+=G.win!=null?`<div class="bar ${sideOf(G.win)?'D':'L'}">🏆 ${sideOf(G.win)?'
 h+=onlineBar();h+='<div class="row"><div class="col"><div class="evalwrap">'+(typeof evalBarHtml=='function'?evalBarHtml():'')+'<div class="board">';
 for(let y=0;y<8;y++)for(let x=0;x<8;x++){const u=occ(x,y);let c='c';
 if(u)c+=` U ${u.d.s} ${u.used||u.st.stun?'used':''}`;if((G.mode=='move'||G.mode=='amove'||G.mode=='revspot')&&G.reach.has(x+','+y))c+=' m';if(G.mode=='tg'&&u&&G.tg.includes(u))c+=' a';if(u&&u==s)c+=' s';
-h+=`<button class="${c}" data-x="${x}" data-y="${y}" ${u&&u.d.img?`style="background-image:url('${u.d.img}')"`:''} ${u?`title="${esc(u.d.n.replace(/ \(.*/,''))}" aria-label="${esc(u.d.n.replace(/ \(.*/,''))}"`:''} onclick="cell(${x},${y})">${u?`${u.d.img?'':`<b class="noimg">${esc(u.d.n.replace(/^The [^(]*\((.*)\)$/,'$1').replace(/ \(.*/,''))}</b>`}<small>♥${u.hp}${u.d.bk&&bkOf(u)?' ◈'+u.bk:''}${u.st.stun?' 💫':''}${isT(u)?' 🎯':''}${dsHolder()===u?' 🗡':''}</small>`:G.dsAt&&G.dsAt[0]==x&&G.dsAt[1]==y?'<small class="ds-drop" title="The Darksaber">🗡</small>':''}</button>`}
+h+=`<button class="${c}" data-x="${x}" data-y="${y}" ${u&&u.d.img?`style="background-image:url('${u.d.img}')"`:''} ${u?`title="${esc(u.d.n.replace(/ \(.*/,''))}" aria-label="${esc(u.d.n.replace(/ \(.*/,''))}"`:''} onclick="cell(${x},${y})">${u?`${u.d.img?'':`<b class="noimg">${esc(u.d.n.replace(/^The [^(]*\((.*)\)$/,'$1').replace(/ \(.*/,''))}</b>`}<small>♥${u.hp}${u.d.bk&&bkOf(u)?' ◈'+u.bk:''}${u.st.stun?' 💫':''}${isT(u)?' 🎯':''}${dsHolder()===u?' 🗡':''}</small>${stMarks(u)?`<span class="stmks">${stMarks(u)}</span>`:''}`:G.dsAt&&G.dsAt[0]==x&&G.dsAt[1]==y?'<small class="ds-drop" title="The Darksaber">🗡</small>':''}</button>`}
 h+='</div></div></div><div class="col">';
 if(G.win==null&&!G.sel&&!G.pend&&fbk(ctrl())=='dj'&&G.djR[ctrl()]!=G.round&&mine())h+=`<div class="card fb-choice"><b>Unpredictable Power</b> <i>(Dark Jedi faction bonus)</i><br>Choose what your allies gain this round. Until you choose, they keep +1d6 ${G.dj[ctrl()]=='a'?'Attack':'Defense'}.<div class="bt"><button onclick="djPick('a')">⚔ +1d6 Attack</button><button onclick="djPick('d')">🛡 +1d6 Defense</button></div></div>`;
 if(G.pend&&G.mode=='tg'&&!G.win){const S=G.u.find(v=>v.id===G.pend.id);h+='<div class="actionbar"><div class="card"><b>'+esc(S.d.n)+'</b> has been defeated.<br><i>His essence can take over any character within 2 spaces (friend or enemy). Click a highlighted character.</i></div><div class="bt">'+(mine()?'<button onclick="essPass()">No host: let him fade</button>':'<i>Waiting for the other player…</i>')+'</div></div>'}
