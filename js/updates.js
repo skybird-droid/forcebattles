@@ -2,9 +2,11 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
-  {date:'Dec 16, 2026', title:'New Portraits', items:[
+  {date:'Dec 16, 2026', title:'New Portraits, Jek-14 and Dorsk Changes', items:[
     'All 12 new characters now have portraits, and Dorsk 82 gets his own when he takes over from Dorsk 81.',
     'The Knights of Ren now have a faction icon.',
+    'Jek-14 is now only a Clone (no longer Jedi or Galactic Republic).',
+    "Dorsk 81 and Dorsk 82's Lineage of Khomm now boosts nearby Clone and Jedi allies instead of Jedi and New Republic allies.",
   ]},
   {date:'Dec 15, 2026', title:'Knights of Ren and 12 New Characters', items:[
     'New faction: Knights of Ren (Kylo Ren, The Stranger, Ren and Tava Ren). Marauders of the Shadow: whenever an ally defeats an enemy, or damages one that is Stunned or holding Taunt, every ally gets +1d6 Attack for the rest of the round and their Action cooldowns drop by 1.',

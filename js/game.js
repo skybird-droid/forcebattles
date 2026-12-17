@@ -238,7 +238,7 @@ const avail=t=>live(t).some(u=>!u.used&&!u.st.stun);
 function enforcerTaunt(){live().forEach(u=>{if(k(u,'enforcer')&&al(u).some(v=>(v.d.n==='Darth Krayt'||v.d.n==='Darth Wyyrlok III')&&dist(u,v)<=1)){u.st.taunt=1;log(`🎯 ${u.d.n}: Brutal Enforcer, taunting until he acts`)}})}
 const LUKE2=['Luke Skywalker (Jedi Knight)','Jedi Master Luke'];
 const leiaOn=u=>live(u.team).some(v=>k(v,'twinint'))&&(k(u,'twinint')?live(u.team).some(v=>LUKE2.includes(v.d.n)):LUKE2.includes(u.d.n));
-const dorskAura=(u,f)=>(has(u,'Jedi')||has(u,'New Republic'))&&live(u.team).some(v=>v!==u&&k(v,'khomm')&&dist(v,u)<=2&&(f=='82')===(v.d.n==='Dorsk 82'));
+const dorskAura=(u,f)=>(has(u,'Clone')||has(u,'Jedi'))&&live(u.team).some(v=>v!==u&&k(v,'khomm')&&dist(v,u)<=2&&(f=='82')===(v.d.n==='Dorsk 82'));
 function korCheck(u,w){const K=HITBY||G.sel;if(!K||K.team===u.team||!fbU(K,'kor')||!(u.hp<=0||w))return;live(K.team).forEach(v=>{v.st.kor=1;if(v.cd)for(const c in v.cd)if(v.cd[c]>G.round)v.cd[c]--});log('⚔ Marauders of the Shadow: every ally gains +1d6 Attack this round and their cooldowns drop by 1')}
 function mvReach(u){const s=reach(u,u.d.mv||4,freeMv(u));if(!k(u,'scav')||!en(u).some(v=>dist(u,v)<=1))return s;const L=en(u).filter(v=>v.hp<v.d.h/2);if(!L.length)return s;const md=(x,y)=>Math.min(...L.map(v=>Math.max(Math.abs(v.x-x),Math.abs(v.y-y)))),m0=md(u.x,u.y);reach(u,u.d.mv||4,1).forEach(q=>{const[x,y]=q.split(',').map(Number);if(md(x,y)<m0)s.add(q)});return s}
 function clearPicks(t){if(t==null)P=[[],[]];else P[t]=[];render()}
@@ -275,7 +275,7 @@ if(k(u,'renphil')&&(v=A.filter(w=>has(w,'Knights of Ren')&&dist(w,u)<=2).length)
 if(u.d.n==='Shin Hati'&&(v=A.find(w=>k(w,'fmaster'))))add('+1d6 Attack (Fallen Master)',v);
 if(k(u,'fmaster')&&A.some(w=>w.d.n==='Shin Hati'))add('+1d6 Def (Fallen Master)');
 if(k(u,'flash')&&u.hp<u.d.h/2)add('+1d6 Attack (Flash-Imprinted Fury)');
-if((has(u,'Jedi')||has(u,'New Republic'))&&(v=A.find(w=>k(w,'khomm')&&dist(w,u)<=2)))add(v.d.n==='Dorsk 82'?'+1d6 Attack (Lineage of Khomm)':'+1d6 Def (Lineage of Khomm)',v);
+if((has(u,'Clone')||has(u,'Jedi'))&&(v=A.find(w=>k(w,'khomm')&&dist(w,u)<=2)))add(v.d.n==='Dorsk 82'?'+1d6 Attack (Lineage of Khomm)':'+1d6 Def (Lineage of Khomm)',v);
 if(k(u,'kota'))add('Immune to Stun (Battle-Hardened General)');
 if(k(u,'kota')&&adj(u).length)add('+1d6 Def (Battle-Hardened General)');
 if(leiaOn(u))add('+1d6 Def and immune to Stun (Twin Intuition)',k(u,'twinint')?A.find(w=>LUKE2.includes(w.d.n)):A.find(w=>k(w,'twinint')));
