@@ -243,3 +243,25 @@ Dec 12, 2026
 - Darksaber holder's basic attack uses images/icons/attack-darksaber.webp.
 - Clear selected buttons: clearPicks() (local / VS CPU), lobbyClear() (online), cpClear() (campaign).
 - NETVER 13.
+
+Dec 15, 2026
+- Knights of Ren faction (sub tier, key kor, icon knightsofren.webp). korCheck() in hurt(): the attacker is HITBY or G.sel; it triggers on a kill or on damage to a Stunned or Taunting enemy. It sets st.kor (+1d6 Attack until round end) and lowers every ally's cooldowns by 1.
+- Kylo Ren and The Stranger gained the Knights of Ren tag.
+- 12 new characters:
+  - Ren (renphil/a_cleave)
+  - Tava Ren (scav/a_rexec; mvReach() lets her move while engaged toward an enemy below half Health)
+  - Baylan Skoll (fmaster/a_overhead)
+  - Shin Hati (relent/a_aggfl)
+  - Marrok (mist/a_msweep; Bastila already uses a_sweep)
+  - Galen Marek (secret/a_repulse)
+  - Leia Organa (twinint/a_riposte; she picks the ally to heal, and the AI picks the most hurt or Stunned)
+  - Subject 1138 (flash/a_surge; st.lsurge is -1d6 Defense until the end of the round)
+  - Jek-14 (fearmor: -1 to unblockable damage, i.e. hurt() calls without HITBY; a_sslam)
+  - Dorsk 81 (khomm/a_yavin; he respawns once as 'Dorsk 82' via fbDie and fbRound with a per-unit copy of u.d)
+  - Qu Rahn (valley sets u.valley on the ally; a_spirit uses att nob)
+  - Rahm Kota (kota/a_militia; st.mil is +1d6 on the next attack)
+- 3-round cooldowns: a_lava, a_repulse, a_surge, a_yavin. u.dmgR records the round in which a unit last lost Health.
+- NETVER 14.
+
+Dec 16, 2026
+- Portraits for the 12 new characters (IMG map). Dorsk 82 has his own IMG entry; fbRound swaps u.d.img when Dorsk 81 transforms.

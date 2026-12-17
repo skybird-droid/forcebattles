@@ -10,6 +10,7 @@ const FACTIONS = [
   {n:'Imperial Remnant', tier:'sub', icon:'empire', key:'remnant', bonus:'Desperate Salvage', desc:'When an ally is reduced to 0 Health, all surviving allies immediately recover 2 Health and gain +1d6 Defense for the rest of the round.'},
   {n:'Sith Triumvirate', tier:'sub', icon:'sith', key:'triv', bonus:'Triumvirate Drain', desc:'Whenever an enemy takes damage from one of your Actions or Epic Actions, all allies recover 1 Health.'},
   {n:'Spectres', tier:'sub', icon:'spectre.webp', key:'spec', bonus:'Ghost Crew Cell', desc:'Whenever an ally Attacks an enemy that is already engaged with another ally, they gain +1d6 Attack and ignore enemy Taunt effects.'},
+  {n:'Knights of Ren', tier:'sub', icon:'knightsofren.webp', key:'kor', bonus:'Marauders of the Shadow', desc:'Whenever an ally reduces an enemy to 0 Health, or damages an enemy that is Stunned or holding Taunt, all allies reduce their Action cooldowns by 1 round and gain +1d6 Attack until the end of the round.'},
   // Main Factions
   {n:'Galactic Republic', tier:'main', icon:'galacticrepublic', key:'gr', bonus:'Disciplined Defense', desc:'All allies gain +1d6 Defense while engaged with an enemy.'},
   {n:'Imperial', tier:'main', icon:'empire', key:'imp', bonus:'Tactical Supremacy', desc:'All Action cooldowns are reduced by 1 round (to a minimum of 1 round).'},

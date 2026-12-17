@@ -46,6 +46,9 @@ const AI_EPV = {
   e_barrier: (u, t) => [u, t].filter(v => en(v).some(e => dist(e, v) <= 2)).length * 2.2,
   e_orb: u => 1 + en(u).filter(e => dist(e, u) <= 2).length * 1.5 + (u.hp <= u.d.h / 2 ? 2 : 0),
   a_bmcmd: (u, v) => Math.max(0, ...bmTg(v).map(t => aiAtkScore(v, t, 3, ''))),   // the commanded ally's free 3d6 Attack
+  a_repulse: u => en(u).filter(e => dist(u, e) <= 2).reduce((x, e) => x + Math.min(2, e.hp) + (e.hp <= 2 ? aiWorth(e) : 0) + (dist(u, e) <= 1 && !e.st.stun ? 2 : 0), 0),
+  a_yavin: u => { const L = en(u).filter(e => dist(u, e) <= 2); return L.length ? L.reduce((x, e) => x + (e.st.stun ? .5 : e.used ? 1.5 : 2.5), 0) - (u.hp <= 2 && u.d.n === 'Dorsk 82' ? 99 : 1.5) : 0 },
+  a_militia: u => 1 + al(u).filter(v => dist(u, v) <= 2 && !v.used && !v.st.stun).length * 1.6,
   a_rally: u => al(u).filter(v => isMando(v) && dist(u, v) <= 2 && !v.used && !v.st.stun).length * 1.8,   // allies who can still use the +1d6
 
   e_oneforce: u => live(u.team).reduce((x, v) => x + (v === u ? 0 : v.st.stun ? 2.5 : v.used ? 0 : 1.2), 0),
@@ -105,7 +108,7 @@ function aiPos(u){
 }
 // try every square u can reach and keep the best spot and action
 function aiPlan(u){
-  const ox = u.x, oy = u.y, sq = reach(u, u.d.mv || 4, freeMv(u));
+  const ox = u.x, oy = u.y, sq = mvReach(u);
   let best = null;
   try {
     sq.forEach(q => {

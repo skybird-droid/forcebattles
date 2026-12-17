@@ -2,6 +2,19 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
+  {date:'Dec 16, 2026', title:'New Portraits', items:[
+    'All 12 new characters now have portraits, and Dorsk 82 gets his own when he takes over from Dorsk 81.',
+    'The Knights of Ren now have a faction icon.',
+  ]},
+  {date:'Dec 15, 2026', title:'Knights of Ren and 12 New Characters', items:[
+    'New faction: Knights of Ren (Kylo Ren, The Stranger, Ren and Tava Ren). Marauders of the Shadow: whenever an ally defeats an enemy, or damages one that is Stunned or holding Taunt, every ally gets +1d6 Attack for the rest of the round and their Action cooldowns drop by 1.',
+    'Kylo Ren and The Stranger (Qimir) are now also Knights of Ren.',
+    'New Dark Side: Ren, Tava Ren, Baylan Skoll, Shin Hati, Marrok and Galen Marek (Starkiller).',
+    'New Light Side: Leia Organa (Jedi Training), Subject 1138 (Starkiller Clone), Jek-14, Dorsk 81, Qu Rahn and Rahm Kota. 102 characters are now available.',
+    'Baylan Skoll and Shin Hati power each other up when fielded together, and Leia gives herself and Luke (Jedi Knight or Jedi Master Luke) +1d6 Defense and Stun immunity.',
+    'Dorsk 81 protects nearby Jedi and New Republic allies. The first time he falls he comes back the next round as Dorsk 82, who hits harder and boosts their Attack instead.',
+    "Marrok's Nightsister Mist Stuns everyone next to him when he's defeated, friend or enemy, and Qu Rahn passes his strength on to an ally (Kyle Katarn first) when he falls.",
+  ]},
   {date:'Dec 12, 2026', title:'X1 and X2, the Spectres and Clear Selected', items:[
     'New Light Side: X2. New Dark Side: X1. 90 characters are now available.',
     "X2's Heart of the Rebellion gives +1d6 Attack while he's next to a Dark Jedi, Sith or Imperial Remnant enemy, and lets him ignore Taunt to reach X1. Mustafar Duelist's Resolve hits for 3d6, then makes him immune to Stun for the round and lets him move 2 spaces away.",
