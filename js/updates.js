@@ -2,7 +2,11 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
-  {date:'Dec 16, 2026', title:'New Portraits, Jek-14 and Dorsk Changes', items:[
+  {date:'Dec 16, 2026', title:'Fun Modes: 16v16 and Royal Rumble', items:[
+    'New Fun Modes on the main menu, in place of Online Battle. Both are offline battles against the computer: pick your side and the game picks the characters at random.',
+    '16v16: every starting square is filled, with 16 random Jedi against 16 random Sith. Darth Traya sits this one out.',
+    'Royal Rumble: each side starts with one random fighter, and at the start of every new round one new random fighter joins whichever side has fewer characters left standing, so it stays balanced. If both sides are even, a random side gets the fighter.',
+    'Online play is still available through Public Lobbies.',
     'All 12 new characters now have portraits, and Dorsk 82 gets his own when he takes over from Dorsk 81.',
     'The Knights of Ren now have a faction icon.',
     'Jek-14 is now only a Clone (no longer Jedi or Galactic Republic).',

@@ -265,3 +265,4 @@ Dec 15, 2026
 
 Dec 16, 2026
 - Portraits for the 12 new characters (IMG map). Dorsk 82 has his own IMG entry; fbRound swaps u.d.img when Dorsk 81 transforms.
+- Fun Modes (js/fun.js, LOBBY.mode 'fun', treated as VS Computer by aiOn). Replaces the Online Battle menu tile; private-room code in net.js is kept because Public Lobbies uses it. 16v16 fills all 32 starting squares with Light Jedi-tagged vs Dark Sith-tagged characters (Darth Traya excluded). Royal Rumble: funRound() is called from nextTurn after fbRound and adds one random fighter per round to the team with fewer live non-token units (random if even), drawn from that team's side (FUN.pool is per team, no repeats).

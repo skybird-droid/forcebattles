@@ -191,7 +191,7 @@ const cardHtml = (r, i, on, fn) => `<div class="card pick-card ${on?'picked':''}
 // e.g. images/mainmenu/campaign.jpg. Best size 1280x720 (16:9). Tiles without an image show a placeholder pattern.
 const MENU_MODES = [
   {id:'lobbies', eyebrow:'Live play', title:'Public Lobbies', desc:'Host a game or jump into an open match with anyone online.', note:'Host or join', glyph:'◎', go:"LOBBY.mode='public';LOBBY.msg='';render()"},
-  {id:'online', eyebrow:'Private room', title:'Online Battle', desc:'Create a room or join a friend with a room code.', note:'Room code', glyph:'⇄', go:"LOBBY.mode='online';LOBBY.phase='';LOBBY.msg='';render()"},
+  {id:'fun', eyebrow:'Offline vs computer', title:'Fun Modes', desc:'16v16 with every starting square filled, or a Royal Rumble where new fighters join each round.', note:'16v16 · Royal Rumble', glyph:'✦', go:'funOpen()'},
   {id:'local', eyebrow:'Local play', title:'Local Skirmish', desc:'Two players take turns on the same device.', note:'No room code', glyph:'⚔', go:"LOBBY.mode='local';render()"},
   {id:'computer', eyebrow:'Solo practice', title:'VS Computer', desc:'Pick a side and a squad, then battle the computer.', note:'Always available', glyph:'◈', go:'aiMenu()'},
   {id:'campaign', eyebrow:'Single player', title:'Campaign', desc:'The World Between Worlds: relive iconic duels and recruit heroes or Sith.', note:'Light and Dark paths', glyph:'✧', go:'cpOpen()'},

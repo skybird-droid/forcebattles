@@ -5,7 +5,7 @@
 // values for stuns, heals, buffs and Epics. It does not look ahead to the opponent's reply.
 let AI = null, AI_ME = 0;   // AI: {side, timer, acting, busy, plan, tgt, steps}; AI_ME: the side the player picked
 const AI_DELAY = 650;
-const aiOn = () => !!AI && !NET && (LOBBY.mode == 'ai' || LOBBY.mode == 'camp');   // 'camp': campaign battles (js/campaign.js)
+const aiOn = () => !!AI && !NET && (LOBBY.mode == 'ai' || LOBBY.mode == 'camp' || LOBBY.mode == 'fun');   // 'camp': campaign battles (js/campaign.js)
 const aiTurn = () => aiOn() && !!G && G.win == null && ctrl() == AI.side;
 
 // ---- setup screen ----
