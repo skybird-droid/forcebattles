@@ -91,7 +91,7 @@ function pubListHtml(max){
   if (PUB.err && !g.length) return `<div class="gp-empty"><b>Lobbies unavailable</b><span>${esc(PUB.err)}</span></div>`;
   if (!PUB.done) return `<div class="gp-empty"><b>Searching for games…</b><span>This takes a few seconds.</span></div>`;
   if (!g.length) return `<div class="gp-empty"><b>No public games right now</b><span>Host one and wait for a challenger, or create a private room for a friend.</span></div>`;
-  return `<ul class="gp-list">${L.map(x => `<li class="gp-row ${x.status}"><span class="gp-dot"></span><div class="gp-info"><b>${esc(x.name)}</b><span>${PUBST[x.status] || 'In battle · Round ' + x.round}</span></div>${x.status == 'open' ? `<button class="btn-primary" onclick="pubJoin('${x.code}')">Join</button>` : '<span class="gp-tag">Full</span>'}</li>`).join('')}</ul>${max && g.length > max ? `<button class="gp-more" onclick="LOBBY.mode='public';render()">+${g.length - max} more</button>` : ''}`;
+  return `<ul class="gp-list">${L.map(x => `<li class="gp-row ${x.status}"><span class="gp-dot"></span><div class="gp-info"><b>${esc(x.name)}</b><span>${PUBST[x.status] || 'In battle · Round ' + x.round}</span></div>${x.status == 'open' ? `<button class="btn-primary" onclick="pubJoin('${x.code}')">Join</button>` : `<button class="btn-secondary" onclick="netWatch('${x.code}')">👁 Watch</button>`}</li>`).join('')}</ul>${max && g.length > max ? `<button class="gp-more" onclick="LOBBY.mode='public';render()">+${g.length - max} more</button>` : ''}`;
 }
 // refresh just the game lists, so typing in the name box is never interrupted
 function pubRender(){
@@ -110,7 +110,7 @@ function pubSidebar(){
 function pubScreen(){
   return `<div class="selection-header"><button onclick="LOBBY.mode='menu';render()">← Back to menu</button><div><div class="panel-eyebrow">LIVE PLAY</div><h2>Public Lobbies</h2><p>Host a game anyone can join, or jump into an open one. Games are found directly between browsers, so the list can take a few seconds to fill.</p></div></div>
     <div class="pub-layout">
-      <section class="menu-panel online-panel pub-host"><div class="panel-eyebrow">HOST</div><h3>Host a public game</h3><p>Your game shows up in everyone's lobby list. The first player to join is your opponent, and Light or Dark is picked at random.</p>
+      <section class="menu-panel online-panel pub-host"><div class="panel-eyebrow">HOST</div><h3>Host a public game</h3><p>Your game shows up in everyone's lobby list. The first player to join is your opponent, and Light or Dark is picked at random. Other players can watch your match from the lobby list.</p>
         <label class="pub-name"><span>YOUR NAME</span><input id="pubName" maxlength="20" placeholder="Player" autocomplete="off" value="${esc(pubName())}" oninput="pubSetName(this.value)" onkeydown="if(event.key==='Enter')pubHost()"></label>
         <button class="btn-primary btn-wide" onclick="pubHost()">Host public game</button></section>
       <section class="menu-panel games-panel pub-games"><div class="gp-head"><h3>Open and live games</h3><button class="btn-secondary" id="pub-refresh" onclick="pubScan()" ${PUB.scanning ? 'disabled' : ''}>${PUB.scanning ? 'Searching…' : 'Refresh'}</button></div><div id="pub-list">${pubListHtml(0)}</div></section>

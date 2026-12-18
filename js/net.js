@@ -1,9 +1,9 @@
 // Online play: room codes over PeerJS (WebRTC), so no game server is needed.
 // Both browsers run the same game code with the same random seed, and every input made by the
 // active player is sent to the other browser, so both boards stay identical.
-const NETVER = '14', ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PEERPFX = 'forcebattles-';
+const NETVER = '15', ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PEERPFX = 'forcebattles-';
 const INPUTS = ['cell','doAtk','doAb','finish','resolveSplit','resolveQuad','resolveStorm','deselect','stay','back','resolveRevive','essPass','djPick'];
-let NET = null;   // {role:'host'|'guest', peer, conn, code, me:0 (Light) | 1 (Dark), remote, busy, gone}
+let NET = null;   // {role:'host'|'guest'|'spec', peer, conn, code, me:0 (Light) | 1 (Dark) | null (spectator), remote, busy, gone}
 const LOBBY = {mode:'menu', phase:'', msg:'', picks:[], ready:false, oppReady:false, oppPicks:null};
 const mine = () => NET ? NET.me != null && ctrl() == NET.me : !aiTurn();
 const netSend = m => { try { if (NET && NET.conn && NET.conn.open) NET.conn.send(m) } catch (e) {} };
@@ -20,8 +20,8 @@ const rtok = () => Array.from({length:12}, () => ALPH[Math.floor(Math.random() *
 
 // ---- saved match, so a refresh or dropped connection can be resumed ----
 const SESSKEY = 'fb-session', SESSMAX = 6 * 3600e3;
-function saveSess(){ try { if (NET && NET.start && G && G.win == null) localStorage.setItem(SESSKEY, JSON.stringify({role:NET.role, code:NET.code, me:NET.me, tok:NET.tok, gtok:NET.gtok || null, start:NET.start, hist:NET.hist, t:Date.now()})) } catch (e) {} }
-function clearSess(){ try { localStorage.removeItem(SESSKEY) } catch (e) {} }
+function saveSess(){ try { if (NET && NET.role != 'spec' && NET.start && G && G.win == null) localStorage.setItem(SESSKEY, JSON.stringify({role:NET.role, code:NET.code, me:NET.me, tok:NET.tok, gtok:NET.gtok || null, start:NET.start, hist:NET.hist, t:Date.now()})) } catch (e) {} }
+function clearSess(){ if (NET && NET.role == 'spec') return; try { localStorage.removeItem(SESSKEY) } catch (e) {} }
 function loadSess(){ try { const s = JSON.parse(localStorage.getItem(SESSKEY) || 'null'); if (s && s.start && Array.isArray(s.hist) && Date.now() - s.t < SESSMAX) return s } catch (e) {} return null }
 // a short fingerprint of the board; sent with every move so a desync is caught immediately
 function stateHash(){
@@ -43,12 +43,12 @@ function ffClick(){
 function netDesync(){ NET.desync = 1; LOBBY.msg = 'The two games went out of sync (different game versions?). Please leave and start a new match.'; render() }
 
 function netLeave(msg){
-  if (NET) { try { NET.peer.destroy() } catch (e) {} if (NET.beacon) { try { NET.beacon.destroy() } catch (e) {} } }
+  if (NET) { clearInterval(NET.specT); try { NET.peer.destroy() } catch (e) {} if (NET.beacon) { try { NET.beacon.destroy() } catch (e) {} } }
   NET = null; G = null; lobbyReset(); LOBBY.mode = 'menu'; LOBBY.phase = ''; LOBBY.msg = msg || ''; render();
 }
-function netAttach(c){
+function netAttach(c, noData){
   NET.conn = c;
-  c.on('data', m => { if (NET && NET.conn === c) netMsg(m) });
+  if (!noData) c.on('data', m => { if (NET && NET.conn === c) netMsg(m) });
   c.on('close', () => {
     if (!NET || NET.conn !== c) return;
     NET.gone = 1;
@@ -62,10 +62,19 @@ function hostPeer(code, tries, fresh){
   const peer = new (PC())(PEERPFX + code); NET.peer = peer; NET.code = code;
   peer.on('open', () => { if (NET && NET.peer === peer) render() });
   peer.on('disconnected', () => { if (NET && NET.peer === peer) { try { peer.reconnect() } catch (e) {} } });
+  // the first message says who is connecting: a spectator ('watch'), or the opponent ('hi', or 'sync' to resume)
   peer.on('connection', c => {
     if (!NET || NET.peer !== peer) return;
-    if (NET.conn && !NET.gone) { c.on('open', () => { c.send({t:'full'}); setTimeout(() => c.close(), 400) }); return }
-    netAttach(c);
+    let kind = '';
+    c.on('data', m => {
+      if (kind == 'player') { if (NET && NET.conn === c) netMsg(m); return }
+      if (kind || !NET || NET.peer !== peer) return;
+      if (m && m.t == 'watch') { kind = 'spec'; return specAdd(c, m) }
+      if (NET.conn && !NET.gone) { kind = 'full'; try { c.send({t:'full'}) } catch (e) {} setTimeout(() => c.close(), 400); return }
+      kind = 'player'; netAttach(c, 1); netMsg(m);
+      if (NET && NET.specN) netSend({t:'specs', n:NET.specN});
+    });
+    c.on('error', () => {});
   });
   peer.on('error', e => {
     if (!NET || NET.peer !== peer) return;
@@ -151,12 +160,77 @@ function netMsg(m){
     LOBBY.oppReady = true; LOBBY.oppPicks = m.names; maybeStart(); render();
   } else if (m.t == 'start' && NET.role == 'guest' && LOBBY.ready) onlineStart(m.seed, m.p0, m.p1);
   else if (m.t == 'again' && NET.role == 'host') doRematch();
+  else if (m.t == 'specs' && NET.role == 'guest') { NET.specN = Math.max(0, Math.min(SPECMAX, +m.n || 0)); render() }
   else if (m.t == 'ff' && G && G.win == null && m.side === 1 - NET.me) { applyForfeit(m.side); NET.hist.push(['__ff', [m.side]]); clearSess() }
   else if (m.t == 'in' && G && G.win == null && ctrl() != NET.me && INPUTS.includes(m.n) && Array.isArray(m.a)) {
     applyEntry([m.n, m.a]); NET.hist.push([m.n, m.a]);
     if (m.h != null && m.h !== stateHash()) netDesync();
     saveSess(); if (G.win != null) clearSess();
   }
+}
+// ---- spectators ----
+// A spectator connects to the host's room like the opponent does, but sends 'watch' first. The host sends it the
+// match start (seed + squads) and the full move list, then every new move as it happens; the spectator replays
+// them with the same game code, so its board matches the players'. Spectators can inspect units but not act.
+const SPECMAX = 8;
+function specAdd(c, m){
+  const bye = t => { try { c.send({t}) } catch (e) {} setTimeout(() => { try { c.close() } catch (e) {} }, 400) };
+  if (m.ver != NETVER) return bye('badver');
+  NET.specs = (NET.specs || []).filter(s => s.c.open);
+  if (NET.specs.length >= SPECMAX) return bye('specfull');
+  NET.specs.push({c, start:undefined, n:0});
+  c.on('close', () => { if (NET && NET.specs) { NET.specs = NET.specs.filter(s => s.c !== c); specCount() } });
+  if (!NET.specT) NET.specT = setInterval(specFlush, 250);
+  specFlush(); specCount();
+}
+// host: bring every spectator up to date (a new match, or the moves made since the last update)
+function specFlush(){
+  if (!NET || NET.role != 'host' || !NET.specs) return;
+  NET.specs.forEach(s => {
+    if (!s.c.open) return;
+    try {
+      if (s.start !== NET.start) { s.start = NET.start; s.n = NET.hist.length; s.c.send({t:'spec', ver:NETVER, start:NET.start, hist:NET.start ? NET.hist : []}) }
+      else if (NET.start && NET.hist.length > s.n) { s.c.send({t:'tail', from:s.n, h:NET.hist.slice(s.n)}); s.n = NET.hist.length }
+    } catch (e) {}
+  });
+}
+// host: tell the opponent how many people are watching
+function specCount(){ const n = NET.specs.filter(s => s.c.open).length; if (n !== NET.specN) { NET.specN = n; netSend({t:'specs', n}); render() } }
+function netWatch(code){
+  code = String(code || '').toUpperCase();
+  if (!/^[A-Z0-9]{5}$/.test(code)) return;
+  if (!PC()) return netLeave('The PeerJS library did not load, so online play is unavailable.');
+  if (typeof pubStop == 'function') pubStop();
+  LOBBY.mode = 'online'; LOBBY.phase = 'joining'; LOBBY.msg = ''; lobbyReset(); G = null;
+  NET = {role:'spec', peer:null, conn:null, code, me:null, remote:0, busy:0, hist:[], start:null};
+  const peer = new (PC())(); NET.peer = peer;
+  peer.on('open', () => {
+    if (!NET || NET.peer !== peer) return;
+    const c = peer.connect(PEERPFX + code, {reliable:true, serialization:'json'}); NET.conn = c;
+    c.on('open', () => c.send({t:'watch', ver:NETVER}));
+    c.on('data', m => { if (NET && NET.conn === c) specMsg(m) });
+    c.on('close', () => { if (NET && NET.conn === c) { NET.gone = 1; LOBBY.msg = 'The host has left, so the broadcast has ended.'; render() } });
+    c.on('error', () => {});
+  });
+  peer.on('error', e => { if (NET && NET.peer === peer) netLeave(netErr(e)) });
+  setTimeout(() => { if (NET && NET.peer === peer && LOBBY.phase == 'joining') netLeave('Timed out connecting to the match.') }, 15000);
+  render();
+}
+const validStart = s => s && Number.isInteger(s.seed) && [s.p0, s.p1].every(l => Array.isArray(l) && l.every(n => R.some(r => r.n == n)) && squadCost(l.map(n => R.findIndex(r => r.n == n))) == SQUAD_SIZE);
+function specMsg(m){
+  if (!m || typeof m != 'object') return;
+  if (m.t == 'spec') {
+    if (m.ver != NETVER) return netLeave('Game versions differ, so you can\'t watch this match.');
+    LOBBY.msg = '';
+    if (!m.start) { G = null; NET.start = null; NET.hist = []; LOBBY.phase = 'specwait'; return render() }
+    if (!validStart(m.start)) return netLeave('Invalid match data received.');
+    NET.start = m.start; LOBBY.phase = 'game';
+    rebuild(m.start, Array.isArray(m.hist) ? m.hist : []); render();
+  } else if (m.t == 'tail' && G && Array.isArray(m.h) && Number.isInteger(m.from) && m.from <= NET.hist.length) {
+    m.h.slice(NET.hist.length - m.from).forEach(e => { if (G.win == null) applyEntry(e); NET.hist.push(e) });
+    render();
+  } else if (m.t == 'full' || m.t == 'specfull') netLeave(m.t == 'full' ? 'That match can\'t be watched.' : 'This match already has the most spectators allowed.');
+  else if (m.t == 'badver') netLeave('Game versions differ, so you can\'t watch this match.');
 }
 function maybeStart(){
   if (NET.role != 'host' || !LOBBY.ready || !LOBBY.oppReady || G) return;
@@ -182,9 +256,14 @@ function lobbyReady(){ if (squadCost(LOBBY.picks) != SQUAD_SIZE || LOBBY.ready) 
 function onlineBar(){
   if (!NET) return '';
   const over = G.win != null;
-  const st = LOBBY.msg ? `<span class="err">${esc(LOBBY.msg)}</span>` : over ? (G.win == NET.me ? '<b>You win!</b>' : '<b>You lose.</b>') : (mine() ? '<b class="yourturn">Your turn</b>' : "Opponent's turn…");
+  if (NET.role == 'spec') {
+    const ss = LOBBY.msg ? `<span class="err">${esc(LOBBY.msg)}</span>` : over ? `<b>${sideOf(G.win) ? 'Dark' : 'Light'} Side wins</b>` : `${sideOf(G.turn) ? 'Dark' : 'Light'} Side's turn`;
+    return `<div class="card online-bar spec-bar"><span>👁 <b>Spectating</b> · Room <b>${NET.code}</b> · ${ss}</span><span class="ob-actions"><button class="btn-ghost" onclick="netLeave()">Stop watching</button></span></div>`;
+  }
+  const watching = NET.specN ? ` · 👁 ${NET.specN} watching` : '';
+  const st =LOBBY.msg ? `<span class="err">${esc(LOBBY.msg)}</span>` : over ? (G.win == NET.me ? '<b>You win!</b>' : '<b>You lose.</b>') : (mine() ? '<b class="yourturn">Your turn</b>' : "Opponent's turn…");
   const btns = over ? '<button class="btn-ghost" onclick="netLeave()">Leave room</button>' : `<button class="btn-ghost" onclick="ffClick()">${NET.ff ? 'Click again to forfeit' : 'Forfeit'}</button><button class="btn-ghost" onclick="netLeave()">Leave</button>`;
-  return `<div class="card online-bar${!over && !LOBBY.msg && mine() ? ' myturn' : ''}"><span>Room <b>${NET.code}</b> · You are <b>${NET.me ? 'Dark' : 'Light'} Side</b> · ${st}</span><span class="ob-actions">${btns}</span></div>`;
+  return `<div class="card online-bar${!over && !LOBBY.msg && mine() ? ' myturn' : ''}"><span>Room <b>${NET.code}</b> · You are <b>${NET.me ? 'Dark' : 'Light'} Side</b>${watching} · ${st}</span><span class="ob-actions">${btns}</span></div>`;
 }
 const cardHtml = (r, i, on, fn) => `<div class="card pick-card ${on?'picked':''}" role="button" tabindex="0" aria-pressed="${on}" onclick="${fn}" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();${fn}}"><div class="pick-card-top"><div class="pick-portrait" style="border-color:var(--${r.s});background-image:${r.img?`url('${r.img}')`:'none'}"></div><div class="pick-details"><b>${esc(r.n)}</b><div class="pick-stats">♥ ${r.h} HP${r.bk?` · ◈ ${r.bk} Beskar`:''} · ⚔ ${r.a}d6 · 🛡 ${r.d}d6${r.cost>1?' · counts as '+r.cost:''}</div><small>${r.t.map(esc).join(' · ')}</small></div><span class="pick-check" aria-hidden="true">${on?'✓':'+'}</span></div><div class="pick-tags">${tagChips(r)}</div>${homeBar(r)}${on?'<div class="selected-caption">SELECTED · CLICK TO REMOVE</div>':''}</div>`;
 // Main menu mode tiles. Art is picked up automatically: put images/mainmenu/<id>.jpg (or .png / .webp) in place,
@@ -244,7 +323,9 @@ function lobbyScreen(){
     const ok = NET && NET.peer.open;
     h += `<div class="card"><b>Room code: <span style="font-size:28px;letter-spacing:4px">${ok ? NET.code : '…'}</span></b><br>${ok ? (NET.pub ? (NET.pub.full ? 'Every public lobby slot is taken right now, so your game is not listed. A friend can still join with this code.' : NET.pub.slot != null ? `Your game is listed in Public Lobbies as <b>${esc(NET.pub.name)}</b>. Waiting for a challenger… A friend can also join with this code.` : 'Listing your game in Public Lobbies…') : 'Send this code to your opponent. Waiting for them to join…') : 'Creating room…'}<br><br><button onclick="netLeave()">Cancel</button></div>`;
   } else if (LOBBY.phase == 'joining') {
-    h += `<div class="card">Connecting to room ${NET ? NET.code : ''}…<br><br><button onclick="netLeave()">Cancel</button></div>`;
+    h += `<div class="card">${NET && NET.role == 'spec' ? 'Connecting to the match to watch' : 'Connecting to room ' + (NET ? NET.code : '')}…<br><br><button onclick="netLeave()">Cancel</button></div>`;
+  } else if (LOBBY.phase == 'specwait') {
+    h += `<div class="card">👁 <b>Spectating room ${NET ? NET.code : ''}</b><br>${LOBBY.msg ? esc(LOBBY.msg) : 'The players are choosing their squads. The battle will appear here as soon as it starts.'}<br><br><button onclick="netLeave()">Stop watching</button></div>`;
   } else if (LOBBY.phase == 'pick') {
     const t = NET.me, side = t ? 'Dark' : 'Light';
     h += `<div class="bar ${t ? 'D' : 'L'}">Room ${NET.code} · You are ${side} Side (picked at random)</div>`;

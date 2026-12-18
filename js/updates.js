@@ -2,6 +2,12 @@
 // To announce a change, add a new entry at the TOP of this list. The newest entry
 // shows on the menu, and players who haven't seen it yet get a "NEW" badge.
 const UPDATES = [
+  {date:'Dec 18, 2026', title:'Spectate Online Matches', items:[
+    'Online matches can now be watched. In Public Lobbies, games that are choosing squads or already in battle have a Watch button.',
+    'Spectators see every move as it happens and can click any character to read its details, but cannot act. If you join late, the board catches up to the current turn.',
+    'Spectators stay through rematches. Up to 8 people can watch one match.',
+    'Players see how many people are watching beside the room code.',
+  ]},
   {date:'Dec 16, 2026', title:'Fun Modes: 16v16 and Royal Rumble', items:[
     'New Fun Modes on the main menu, in place of Online Battle. Both are offline battles against the computer: pick your side and the game picks the characters at random.',
     '16v16: every starting square is filled, with 16 random Jedi against 16 random Sith. Darth Traya sits this one out.',

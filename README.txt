@@ -266,3 +266,6 @@ Dec 15, 2026
 Dec 16, 2026
 - Portraits for the 12 new characters (IMG map). Dorsk 82 has his own IMG entry; fbRound swaps u.d.img when Dorsk 81 transforms.
 - Fun Modes (js/fun.js, LOBBY.mode 'fun', treated as VS Computer by aiOn). Replaces the Online Battle menu tile; private-room code in net.js is kept because Public Lobbies uses it. 16v16 fills all 32 starting squares with Light Jedi-tagged vs Dark Sith-tagged characters (Darth Traya excluded). Royal Rumble: funRound() is called from nextTurn after fbRound and adds one random fighter per round to the team with fewer live non-token units (random if even), drawn from that team's side (FUN.pool is per team, no repeats).
+
+Dec 18, 2026
+- Spectators (NETVER 15). The host decides by the first message on a new connection: {t:"watch"} = spectator (specAdd), anything else = the opponent as before (still "full" if one is already connected). specFlush (every 250ms on the host) sends each spectator {t:"spec", start, hist} for a new match (start null while picking) and {t:"tail"} for new moves; the spectator replays them with rebuild/applyEntry (netWatch, specMsg; NET.role "spec", NET.me null so inputs are blocked). Host tells the guest the count with {t:"specs", n}. Max 8 (SPECMAX). Spectators never save or clear the resume session.

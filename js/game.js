@@ -371,7 +371,7 @@ let h=`<div class="selection-header"><button onclick="LOBBY.mode='menu';render()
 function render(){let h='';TIPS=[];if(typeof document.getElementById=='function'){const t=document.getElementById('tip');if(t)t.style.display='none'}
 if(!G){prng=Math.random;if(LOBBY.mode=='squads')squadsScreen();else if(LOBBY.mode=='local'||LOBBY.mode=='ai')selectScreen();else if(LOBBY.mode=='camp')cpScreen();else if(LOBBY.mode=='fun')funScreen();else lobbyScreen();uxAfterRender();return}
 const s=G.sel;
-h+=G.win!=null?`<div class="bar ${sideOf(G.win)?'D':'L'}">🏆 ${sideOf(G.win)?'Dark':'Light'} Side wins! <button onclick="endGame()">${NET?'Rematch':LOBBY.mode=='camp'?'Continue':'New game'}</button></div>`:`<div class="bar turnbar ${sideOf(G.turn)?'D':'L'}"><b class="tb-side">${sideOf(G.turn)?'Dark':'Light'} Side's turn</b><span class="tb-round">Round ${G.round}</span><span class="tb-hint">${aiTurn()?'The computer is playing…':G.mode=='move'?'Choose a green square to move, press Stay in place, or select your unit again to deselect.':G.mode=='tg'?'Choose a red target.':G.mode=='amove'?'Move your ally to a green square.':G.mode=='split'?'Split your Attack dice.':s?'Choose an action.':'Select one of your units.'}</span></div>`;
+h+=G.win!=null?`<div class="bar ${sideOf(G.win)?'D':'L'}">🏆 ${sideOf(G.win)?'Dark':'Light'} Side wins! <button onclick="endGame()">${NET?(NET.role=='spec'?'Stop watching':'Rematch'):LOBBY.mode=='camp'?'Continue':'New game'}</button></div>`:`<div class="bar turnbar ${sideOf(G.turn)?'D':'L'}"><b class="tb-side">${sideOf(G.turn)?'Dark':'Light'} Side's turn</b><span class="tb-round">Round ${G.round}</span><span class="tb-hint">${aiTurn()?'The computer is playing…':NET&&NET.role=='spec'?'You are watching. Click any character to see its details.':G.mode=='move'?'Choose a green square to move, press Stay in place, or select your unit again to deselect.':G.mode=='tg'?'Choose a red target.':G.mode=='amove'?'Move your ally to a green square.':G.mode=='split'?'Split your Attack dice.':s?'Choose an action.':'Select one of your units.'}</span></div>`;
 h+=onlineBar();h+='<div class="row"><div class="col"><div class="evalwrap">'+(typeof evalBarHtml=='function'?evalBarHtml():'')+'<div class="board">';
 for(let y=0;y<8;y++)for(let x=0;x<8;x++){const u=occ(x,y);let c='c';
 if(u)c+=` U ${u.d.s} ${u.used||u.st.stun?'used':''}`;if((G.mode=='move'||G.mode=='amove'||G.mode=='revspot')&&G.reach.has(x+','+y))c+=' m';if(G.mode=='tg'&&u&&G.tg.includes(u))c+=' a';if(u&&u==s)c+=' s';
@@ -411,6 +411,6 @@ function doDeselect(){const P=G.pre;if(P&&G.sel&&G.sel.id===P.id){G.u.forEach((v
 function deselect(){if(canDeselect())doDeselect()}
 function stay(){if(G.sel&&G.mode=='move')G.mode='act';render()}
 function back(){const s=G.sel;if(s&&s.n>=1)return;if(s&&G.abSnap){s.ep=G.abSnap.ep;s.eps=G.abSnap.eps;s.extra=G.abSnap.extra;s.fl=G.abSnap.fl;s.rage=G.abSnap.rage;s.cd=G.abSnap.cd}G.abSnap=null;G.abKey=null;G.rv=null;G.hint=null;G.mode='act';render()}
-function endGame(){if(NET){if(NET.role=='host')doRematch();else netSend({t:'again'})}else{G=null;render()}}
+function endGame(){if(NET){if(NET.role=='spec')netLeave();else if(NET.role=='host')doRematch();else netSend({t:'again'})}else{G=null;render()}}
 if(typeof netInit=='function')netInit();
 render();
